@@ -1,5 +1,5 @@
 // Offline cache: serve app files from cache, refresh them in the background.
-const CACHE = 'sunny-sudoku-v1';
+const CACHE = 'sunny-sudoku-v2';
 const FILES = ['./', 'index.html', 'style.css', 'sudoku.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

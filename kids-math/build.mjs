@@ -26,7 +26,8 @@ const fill = (text, vars) => text.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 
 for (const a of APPS) {
   const out = join(here, '..', a.slug);
-  rmSync(out, { recursive: true, force: true });
+  // Screenshots in <slug>/screenshots/ are made separately and kept between builds.
+  for (const f of ['index.html', 'sw.js', 'app.js', 'math.js', 'style.css', 'manifest.webmanifest', 'icons']) rmSync(join(out, f), { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const description = `${a.title}: ${a.tagline} Three levels, picture hints, stars and sounds. Works offline, no ads.`;
   const vars = {
@@ -42,6 +43,7 @@ for (const a of APPS) {
     description,
     id: './', start_url: './', scope: './',
     display: 'standalone',
+    orientation: 'any',
     background_color: '#f8fafc',
     theme_color: a.color,
     categories: ['education', 'kids', 'games'],
@@ -49,6 +51,11 @@ for (const a of APPS) {
       { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
       { src: 'icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+    screenshots: [
+      { src: 'screenshots/wide-1.png', sizes: '1366x768', type: 'image/png', form_factor: 'wide', label: 'Choose a level' },
+      { src: 'screenshots/wide-2.png', sizes: '1366x768', type: 'image/png', form_factor: 'wide', label: 'Picture hints after a wrong answer' },
+      { src: 'screenshots/narrow-1.png', sizes: '540x960', type: 'image/png', form_factor: 'narrow', label: 'Play on a phone or tablet' },
     ],
   }, null, 2) + '\n');
   execFileSync('python3', [join(here, '..', 'tools', 'make_icons.py'), join(out, 'icons'), a.color, a.sign], { stdio: 'inherit' });

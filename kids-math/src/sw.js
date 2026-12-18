@@ -1,5 +1,5 @@
 // Offline cache: serve app files from cache, refresh them in the background.
-const CACHE = '{{SLUG}}-v1';
+const CACHE = '{{SLUG}}-v2';
 const FILES = ['./', 'index.html', 'style.css', 'math.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
