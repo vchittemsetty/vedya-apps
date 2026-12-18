@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KIDS Addition Game</title>
+  <meta name="description" content="KIDS Addition Game: Practice adding numbers, one star at a time. Three levels, picture hints, stars and sounds. Works offline, no ads.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --accent: #2563eb; --accent-soft: #bfdbfe; }</style>
+</head>
+<body data-op="addition">
+  <section id="home" class="screen">
+    <div class="logo" aria-hidden="true">+</div>
+    <h1>KIDS Addition Game</h1>
+    <p class="tag">Practice adding numbers, one star at a time.</p>
+    <div class="levels">
+      <button class="level" data-level="easy" type="button"><b>Easy</b><span>Sums up to 10</span><em data-best="easy"></em></button>
+      <button class="level" data-level="medium" type="button"><b>Medium</b><span>Sums up to 20</span><em data-best="medium"></em></button>
+      <button class="level" data-level="hard" type="button"><b>Hard</b><span>Two-digit numbers</span><em data-best="hard"></em></button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="sound" checked> Sounds</label>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <div class="top">
+      <button id="quit" type="button" aria-label="Back to levels">←</button>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <span id="count" aria-live="polite"></span>
+    </div>
+    <div class="question" aria-live="polite">
+      <span id="qa"></span> <span id="qs"></span> <span id="qb"></span> <span>=</span>
+      <span id="entry" class="entry">?</span>
+    </div>
+    <div id="visual" class="visual" aria-hidden="true"></div>
+    <p id="feedback" class="feedback" aria-live="assertive"></p>
+    <div class="keypad" id="keypad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" data-k="del" aria-label="Delete">⌫</button><button type="button" data-k="0">0</button>
+      <button type="button" data-k="ok" class="ok">OK</button>
+    </div>
+    <button id="show" type="button" class="link">Show me</button>
+  </section>
+
+  <section id="done" class="screen" hidden>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <h2 id="done-title"></h2>
+    <p id="done-text"></p>
+    <div class="row">
+      <button id="again" type="button" class="primary">Play again</button>
+      <button id="home-btn" type="button">Levels</button>
+    </div>
+  </section>
+
+  <script src="math.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>

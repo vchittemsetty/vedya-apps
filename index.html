@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedya Apps</title>
+  <meta name="description" content="Simple, ad-free puzzle and learning apps for Windows by Vedya.">
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin: 0 0 4px; }
+    p.lead { color: #64748b; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    a.card { display: flex; gap: 12px; align-items: center; padding: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; text-decoration: none; color: inherit; }
+    a.card:hover { border-color: #94a3b8; }
+    a.card img { width: 48px; height: 48px; }
+    footer { margin-top: 32px; color: #64748b; font-size: 0.9rem; }
+    @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #f1f5f9; } a.card { background: #1e293b; border-color: #334155; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vedya Apps</h1>
+    <p class="lead">Simple, ad-free puzzle and learning apps. Each one works offline and can be installed from your browser or the Microsoft Store.</p>
+    <div class="grid">
+      <a class="card" href="sudoku/"><img src="sudoku/icons/icon-192.png" alt=""><span>Sunny Sudoku</span></a>
+      <a class="card" href="kids-addition/"><img src="kids-addition/icons/icon-192.png" alt=""><span>KIDS Addition Game</span></a>
+      <a class="card" href="kids-subtraction/"><img src="kids-subtraction/icons/icon-192.png" alt=""><span>KIDS Subtraction Game</span></a>
+      <a class="card" href="kids-multiplication/"><img src="kids-multiplication/icons/icon-192.png" alt=""><span>KIDS Multiplication Game</span></a>
+      <a class="card" href="kids-division/"><img src="kids-division/icons/icon-192.png" alt=""><span>KIDS Division Game</span></a>
+    </div>
+    <footer><a href="privacy.html">Privacy policy</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunny Sudoku</title>
+  <meta name="description" content="Classic 9x9 Sudoku with four difficulty levels, pencil notes, hints and auto-save. Works offline.">
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Sunny Sudoku</h1>
+    <div class="stats">
+      <span id="difficulty-label" aria-label="Difficulty">Easy</span>
+      <span id="timer" aria-label="Elapsed time">00:00</span>
+      <span id="mistakes" aria-label="Mistakes">Mistakes 0</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="board" role="grid" aria-label="Sudoku board"></div>
+
+    <div class="tools">
+      <button id="undo" type="button">Undo</button>
+      <button id="erase" type="button">Erase</button>
+      <button id="notes" type="button" aria-pressed="false">Notes: off</button>
+      <button id="hint" type="button">Hint</button>
+    </div>
+
+    <div id="pad" class="pad" aria-label="Number pad"></div>
+
+    <div class="tools">
+      <label class="select">
+        <span>New game</span>
+        <select id="level">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+      </label>
+      <button id="new" type="button" class="primary">Start</button>
+    </div>
+  </main>
+
+  <dialog id="win">
+    <h2>Solved!</h2>
+    <p id="win-text"></p>
+    <form method="dialog"><button class="primary">Play again</button></form>
+  </dialog>
+
+  <script src="sudoku.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>
