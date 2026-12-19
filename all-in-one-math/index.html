@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vedya All-in-One Math</title>
+  <meta name="description" content="Unlimited addition, subtraction, multiplication and division practice. Pick the biggest number, from preschool to adult brain training, then review every right and wrong answer. Works offline, no ads.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>All-in-One Math</h1>
+    <button id="settings-btn" type="button" hidden>Settings</button>
+  </header>
+  <main>
+    <section id="setup" class="card">
+      <h2>Set up practice</h2>
+      <fieldset>
+        <legend>Operations</legend>
+        <div class="row">
+          <label><input type="checkbox" name="op" value="+" checked> Addition</label>
+          <label><input type="checkbox" name="op" value="-"> Subtraction</label>
+          <label><input type="checkbox" name="op" value="x"> Multiplication</label>
+          <label><input type="checkbox" name="op" value="/"> Division</label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label>Biggest number
+          <select id="max">
+            <option>5</option><option selected>10</option><option>12</option><option>20</option>
+            <option>50</option><option>100</option><option>1000</option>
+          </select>
+        </label>
+        <label>Problems
+          <select id="count">
+            <option>10</option><option selected>20</option><option>50</option><option value="0">Unlimited</option>
+          </select>
+        </label>
+      </div>
+      <label><input type="checkbox" id="solve-on"> Show a "Solve" button (good when just starting a new skill)</label>
+      <p id="setup-error" class="error" role="alert"></p>
+      <button id="start" type="button" class="primary big">Start</button>
+    </section>
+
+    <section id="practice" class="card" hidden>
+      <div class="row progress muted">
+        <span id="progress"></span>
+        <span id="tally"></span>
+      </div>
+      <p id="problem" class="problem" aria-live="polite"></p>
+      <form id="answer-form" class="row center" autocomplete="off">
+        <label class="sr-only" for="answer">Your answer</label>
+        <input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="7" class="answer">
+        <button type="submit" class="primary big">Check</button>
+        <button type="button" id="solve" class="big" hidden>Solve</button>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div id="pad" class="pad" aria-label="Number pad"></div>
+      <div class="row center"><button id="finish" type="button">Finish and review</button></div>
+    </section>
+
+    <section id="review" class="card" hidden>
+      <h2 id="review-title">Review</h2>
+      <p id="review-summary"></p>
+      <div class="row">
+        <label><input type="checkbox" id="only-wrong"> Show only wrong answers</label>
+      </div>
+      <ol id="review-list" class="review-list"></ol>
+      <div class="row center">
+        <button id="again" type="button" class="primary big">Practice again</button>
+        <button id="change" type="button" class="big">Change settings</button>
+      </div>
+    </section>
+  </main>
+  <script src="math.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

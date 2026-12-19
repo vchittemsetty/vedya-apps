@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vedya Yes or No</title>
+  <meta name="description" content="A simple random decision maker for when you can't decide. Ask a question, get a Yes or No. Works offline, no ads.">
+  <meta name="theme-color" content="#ea580c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Yes or No</h1>
+    <label class="muted"><input type="checkbox" id="maybe"> Allow "Maybe"</label>
+  </header>
+  <main>
+    <section class="card">
+      <label for="question" class="sr-only">Your question (optional)</label>
+      <input id="question" type="text" maxlength="120" placeholder="Type a question (optional)" autocomplete="off">
+    </section>
+    <button id="ask" type="button" class="answer" aria-describedby="hint">
+      <span id="answer">?</span>
+    </button>
+    <p id="hint" class="muted center-text">Tap the circle (or press Enter) for an answer. It's random every time, just for fun.</p>
+    <section class="card" id="history-card" hidden>
+      <div class="row" style="justify-content: space-between">
+        <h2>Recent answers</h2>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

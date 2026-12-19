@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vedya Code Breaker</title>
+  <meta name="description" content="Crack the secret color code using logic. Black pegs for right color in the right spot, white pegs for right color in the wrong spot. Works offline, no ads.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Code Breaker</h1>
+    <div class="row">
+      <select id="level" aria-label="Difficulty">
+        <option value="easy">Easy: 4 pegs, 6 colors, no repeats</option>
+        <option value="normal" selected>Normal: 4 pegs, 6 colors</option>
+        <option value="hard">Hard: 5 pegs, 8 colors</option>
+      </select>
+      <button id="new" type="button">New game</button>
+    </div>
+  </header>
+  <main>
+    <p class="muted rules">Guess the hidden code. After each guess, a <b>black</b> peg means a right color in the right spot, and a <b>white</b> peg means a right color in the wrong spot. The pegs don't tell you which spot.</p>
+    <section id="board" class="card board" aria-label="Guesses"></section>
+    <section class="card">
+      <div id="palette" class="palette" aria-label="Colors"></div>
+      <div class="row center">
+        <button id="back" type="button">Delete</button>
+        <button id="check" type="button" class="primary">Check</button>
+      </div>
+      <p class="muted small center-text">Keyboard: number keys pick colors, Backspace deletes, Enter checks.</p>
+    </section>
+  </main>
+  <dialog id="end">
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <div id="end-code" class="pegs big"></div>
+    <form method="dialog"><button class="primary">Play again</button></form>
+  </dialog>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

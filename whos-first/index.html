@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vedya Who's First</title>
+  <meta name="description" content="Pick a fair, random playing order for any game, for 1 to 12 players. Works offline, no ads.">
+  <meta name="theme-color" content="#0891b2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Who's First</h1>
+    <span class="muted">Fair turn order for any game</span>
+  </header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label for="count">Players</label>
+        <button id="minus" type="button" aria-label="Fewer players">−</button>
+        <output id="count" aria-live="polite">4</output>
+        <button id="plus" type="button" aria-label="More players">+</button>
+      </div>
+      <ol id="names" class="names"></ol>
+      <p class="muted small">Tip: type names, or leave them as Player 1, Player 2 and so on. Names are saved on this device.</p>
+    </section>
+
+    <div class="row center">
+      <button id="order" type="button" class="primary big">Pick the order</button>
+      <button id="first" type="button" class="big">Just pick who starts</button>
+    </div>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <h2 id="result-title">Playing order</h2>
+      <ol id="result-list" class="result-list"></ol>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+:root { --accent: #2563eb; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; }
+#setup > .row, #setup > label { margin-bottom: 12px; }
+.error { color: var(--bad); min-height: 1.2em; margin: 0 0 8px; }
+.progress { justify-content: space-between; }
+.problem { font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 800; text-align: center; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.answer { width: 7ch; font-size: 1.8rem; text-align: center; font-weight: 700; }
+.feedback { text-align: center; font-size: 1.2rem; min-height: 1.5em; margin: 10px 0; font-weight: 600; }
+.feedback.good { color: var(--good); } .feedback.bad { color: var(--bad); }
+.pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 360px; margin: 0 auto 12px; }
+.pad button { font-size: 1.3rem; font-weight: 600; }
+.review-list { display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.review-list li.right { color: var(--good); }
+.review-list li.wrong { color: var(--bad); }
+.review-list li span { color: var(--muted); }

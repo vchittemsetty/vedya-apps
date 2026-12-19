@@ -1,0 +1,15 @@
+:root { --accent: #0d9488; }
+.stats { justify-content: space-between; }
+.play { display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 16px; align-items: center; }
+@media (max-width: 480px) { .play { grid-template-columns: 1fr; justify-items: center; } }
+#drawing { width: 100%; max-width: 200px; }
+#drawing line, #drawing circle { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; fill: none; }
+#drawing .parts > * { opacity: 0; transition: opacity 0.25s; }
+#drawing .parts > .on { opacity: 1; }
+#drawing.lost .parts > * { stroke: var(--bad); }
+.word { font-size: clamp(1.4rem, 6vw, 2.2rem); font-weight: 700; letter-spacing: 0.35em; font-family: Consolas, "Courier New", monospace; word-break: break-all; margin: 0 0 8px; text-transform: uppercase; }
+.keyboard { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.keyboard button { text-transform: uppercase; font-weight: 600; padding: 8px 0; }
+.keyboard button.hit { background: var(--good); border-color: var(--good); color: #fff; opacity: 0.8; }
+.keyboard button.miss { background: transparent; text-decoration: line-through; }
+.small { font-size: 0.85rem; } .center-text { text-align: center; margin: 0; }

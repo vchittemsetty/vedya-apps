@@ -28,8 +28,13 @@ def tile(size, color, glyph, grid, maskable):
             p = off + step * k
             d.line([(p, off), (p, off + inner)], fill=(255, 255, 255, 110), width=w)
             d.line([(off, p), (off + inner, p)], fill=(255, 255, 255, 110), width=w)
-    font = ImageFont.truetype(FONT, int(inner * (0.62 if grid else 0.78)))
+    fsize = int(inner * (0.62 if grid else 0.78))
+    font = ImageFont.truetype(FONT, fsize)
     box = d.textbbox((0, 0), glyph, font=font)
+    while box[2] - box[0] > inner * 0.9 and fsize > 8:  # shrink wide glyphs like "1st" to fit
+        fsize = int(fsize * 0.9)
+        font = ImageFont.truetype(FONT, fsize)
+        box = d.textbbox((0, 0), glyph, font=font)
     x = (size - (box[2] - box[0])) / 2 - box[0]
     y = (size - (box[3] - box[1])) / 2 - box[1]
     d.text((x, y), glyph, font=font, fill="white")
