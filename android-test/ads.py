@@ -43,7 +43,7 @@ def fresh():
 def find(text):
     for _ in range(6):
         if tap(text): return True
-        sh("input swipe 500 1300 500 700 300"); time.sleep(1)
+        sh("input swipe 100 1000 100 500 300"); time.sleep(1)
     return False
 
 
@@ -60,9 +60,12 @@ ok(TAG, "opens on the new game box", fresh())
 ok(TAG, "test banner loads", until(banners)); time.sleep(3); shot("1-banner")
 small = page_height()
 
-turn(True); ok(TAG, "banner is replaced after turning", until(lambda: banners() >= 2)); time.sleep(2); shot("2-landscape")
-turn(False); ok(TAG, "and after turning back", until(lambda: banners() >= 3)); time.sleep(2)
+turn(True); time.sleep(8); ok(TAG, "no banner on a phone held sideways", banners() == 1); shot("2-landscape")
+turn(False); ok(TAG, "banner is back after turning back", until(lambda: banners() >= 2)); time.sleep(3)
 ok(TAG, "same room for the game as before", page_height() == small)
+
+ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("onsent", 25)); shot("2-privacy")
+sh(f"am force-stop {PKG}"); start(PKG, "GameActivity"); wait("goats"); time.sleep(8)
 
 ok(TAG, "cancel a purchase", buy("Cancel")); time.sleep(2); shot("3-cancelled")
 ok(TAG, "ads stay after cancelling", page_height() == small)
@@ -72,6 +75,7 @@ ok(TAG, "late approval reaches the page", wait("Ads are off", 40)); time.sleep(1
 big = page_height()
 ok(TAG, f"banner space is given back {small} to {big}", big > small)
 sh(f"am force-stop {PKG}"); adb("logcat", "-c"); start(PKG, "GameActivity"); wait("goats"); time.sleep(12); shot("6-reopened")
+ok(TAG, "no privacy link without ads", not any("Ad privacy" in t for t in texts()))
 ok(TAG, "no ads after reopening", banners() == 0 and page_height() == big)
 
 fresh(); until(banners); time.sleep(2)

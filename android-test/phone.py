@@ -37,8 +37,13 @@ def wait(text, secs=40):
     return False
 
 
+def on_screen(bounds):  # a web page also lists what is scrolled out of view, with next to no height
+    x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", bounds))
+    return y2 - y1 > 30 and x2 - x1 > 30
+
+
 def tap(text, exact=False, last=False):
-    hit = [b for t, b, _ in nodes() if (t == text if exact else text in t)]
+    hit = [b for t, b, _ in nodes() if (t == text if exact else text in t) and on_screen(b)]
     if not hit: return False
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", hit[-1 if last else 0]))
     sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); time.sleep(1.2)
