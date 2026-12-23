@@ -29,8 +29,6 @@ jobs:
           timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Test
         run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/run.py
-      - uses: actions/upload-artifact@v4
+      - name: Pictures
         if: always()
-        with:
-          name: shots-${{ matrix.api }}
-          path: out
+        run: python3 -m venv v && v/bin/pip -q install pillow && v/bin/python android-test/sheet.py
