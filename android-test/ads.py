@@ -68,7 +68,10 @@ turn(False); ok(TAG, "banner is back after turning back", until(lambda: banners(
 ok(TAG, "same room for the game as before", page_height() == small)
 
 for _ in range(4): sh("input swipe 100 1000 100 500 300"); time.sleep(1)  # the link is at the very end
-ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("My data preferences", 25)); shot("2-privacy")
+if "Privacy link: REQUIRED" in adb("logcat", "-d", "-s", "Ads:*"):  # Google decides by the test machine's location
+    ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("My data preferences", 25)); shot("2-privacy")
+else:
+    ok(TAG, "no ad privacy link where Google doesn't ask for one", "Ad privacy choices" not in texts())
 sh(f"am force-stop {PKG}"); start(PKG, "GameActivity"); wait("goats"); time.sleep(8)
 
 ok(TAG, "cancel a purchase", buy("Cancel")); time.sleep(2); shot("3-cancelled")
