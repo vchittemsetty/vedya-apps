@@ -36,7 +36,10 @@ def until(test, secs=60):
 
 def fresh():
     adb("logcat", "-c"); sh(f"pm clear {PKG}"); start(PKG, "GameActivity")
-    good = wait("Who's playing"); tap("Start", exact=True)
+    good = wait("Who's playing"); time.sleep(6)  # the banner's space opens up in the meantime
+    for _ in range(3):
+        if not any("Who's playing" in t for t in texts()): break
+        tap("Start", exact=True)
     return good
 
 
@@ -64,7 +67,7 @@ turn(True); time.sleep(8); ok(TAG, "no banner on a phone held sideways", banners
 turn(False); ok(TAG, "banner is back after turning back", until(lambda: banners() >= 2)); time.sleep(3)
 ok(TAG, "same room for the game as before", page_height() == small)
 
-ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("onsent", 25)); shot("2-privacy")
+ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("My data preferences", 25)); shot("2-privacy")
 sh(f"am force-stop {PKG}"); start(PKG, "GameActivity"); wait("goats"); time.sleep(8)
 
 ok(TAG, "cancel a purchase", buy("Cancel")); time.sleep(2); shot("3-cancelled")
