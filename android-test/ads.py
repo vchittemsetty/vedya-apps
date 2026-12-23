@@ -67,6 +67,7 @@ turn(True); time.sleep(8); ok(TAG, "no banner on a phone held sideways", banners
 turn(False); ok(TAG, "banner is back after turning back", until(lambda: banners() >= 2)); time.sleep(3)
 ok(TAG, "same room for the game as before", page_height() == small)
 
+for _ in range(4): sh("input swipe 100 1000 100 500 300"); time.sleep(1)  # the link is at the very end
 ok(TAG, "ad privacy link opens Google's form", find("Ad privacy choices") and wait("My data preferences", 25)); shot("2-privacy")
 sh(f"am force-stop {PKG}"); start(PKG, "GameActivity"); wait("goats"); time.sleep(8)
 
