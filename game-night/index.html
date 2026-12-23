@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC Game Night</title>
+  <meta name="description" content="Score sheet, turn order, turn timer and dice for any board or card game. Works offline, no ads.">
+  <meta name="theme-color" content="#1d5c45">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>Game Night</h1>
+    <nav aria-label="Tools">
+      <button type="button" data-tab="score" aria-current="page">Scores</button>
+      <button type="button" data-tab="order">Order</button>
+      <button type="button" data-tab="timer">Timer</button>
+      <button type="button" data-tab="dice">Dice</button>
+      <button type="button" data-tab="past">Past</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-score">
+      <form id="setup" class="card" autocomplete="off">
+        <h2>New game</h2>
+        <ol id="players" class="players"></ol>
+        <button type="button" id="add-player">Add player</button>
+        <label class="field">Game name (optional)
+          <input id="title" type="text" maxlength="40" placeholder="Like Rummy or Friday darts">
+        </label>
+        <fieldset class="field">
+          <legend>Who wins?</legend>
+          <div class="seg">
+            <label><input type="radio" name="low" value="0"><span>Highest score</span></label>
+            <label><input type="radio" name="low" value="1"><span>Lowest score</span></label>
+          </div>
+        </fieldset>
+        <label class="field">Play until someone reaches (optional)
+          <input id="target" type="text" inputmode="numeric" maxlength="5" placeholder="No limit">
+        </label>
+        <p id="setup-error" class="error" role="alert"></p>
+        <button type="submit" class="primary wide">Start scoring</button>
+      </form>
+
+      <div id="sheet" hidden>
+        <div class="sheet-head">
+          <div><h2 id="game-title"></h2><p id="game-rule"></p></div>
+          <button type="button" id="open-big">Big screen</button>
+        </div>
+        <p id="target-note" class="note" role="status" hidden></p>
+        <div class="card pad"><div class="scroll" id="table-scroll" tabindex="0" role="region" aria-label="Score sheet"><table id="table"></table></div></div>
+        <div class="actions">
+          <button type="button" id="add-round" class="primary">Add round</button>
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="finish">Finish game</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-order" hidden>
+      <div class="card">
+        <h2>Who goes first?</h2>
+        <ol id="order-list" class="order"></ol>
+        <p id="order-note" class="muted" role="status"></p>
+        <div class="actions">
+          <button type="button" id="shuffle" class="primary">Shuffle everyone</button>
+          <button type="button" id="starter">Pick who starts</button>
+        </div>
+        <p class="muted">Pick who starts keeps your seats and moves the first turn. Scores always stay with their player.</p>
+      </div>
+    </section>
+
+    <section id="tab-timer" hidden>
+      <div class="card timer" id="timer-card">
+        <p id="turn-name" class="turn-name"></p>
+        <p id="time" class="time" role="timer"></p>
+        <p id="time-note" role="status"></p>
+        <div class="actions">
+          <button type="button" id="next-turn" class="primary">Next player</button>
+          <button type="button" id="start-pause">Start</button>
+          <button type="button" id="reset-time">Reset</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stepper"><span>Time per turn</span>
+          <button type="button" id="less-time" aria-label="Less time">−</button>
+          <output id="per-turn"></output>
+          <button type="button" id="more-time" aria-label="More time">+</button>
+        </div>
+        <label class="check"><input type="checkbox" id="sound"> Beep when time is up</label>
+        <p class="muted">Keep the app open while the timer runs.</p>
+      </div>
+    </section>
+
+    <section id="tab-dice" hidden>
+      <div class="card">
+        <div class="dice-setup">
+          <div class="stepper"><span>Dice</span>
+            <button type="button" id="less-dice" aria-label="Fewer dice">−</button>
+            <output id="dice-count"></output>
+            <button type="button" id="more-dice" aria-label="More dice">+</button>
+          </div>
+          <label class="stepper"><span>Sides</span>
+            <select id="sides"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>20</option></select>
+          </label>
+        </div>
+        <div id="dice" class="dice" aria-hidden="true"></div>
+        <p id="dice-total" class="dice-total" role="status"></p>
+        <button type="button" id="roll" class="primary wide">Roll</button>
+        <p id="roll-log" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2>Quick decision</h2>
+        <p id="decision" class="decision" role="status">?</p>
+        <div class="actions">
+          <button type="button" id="coin">Flip a coin</button>
+          <button type="button" id="yesno">Yes or no</button>
+        </div>
+        <label class="check"><input type="checkbox" id="maybe"> Allow "Maybe"</label>
+      </div>
+    </section>
+
+    <section id="tab-past" hidden>
+      <div class="card" id="past-empty"><h2>Past games</h2><p>Games you finish are kept here, on this device only.</p></div>
+      <ul id="past-list" class="past"></ul>
+      <button type="button" id="clear-past" hidden>Delete all past games</button>
+    </section>
+  </main>
+
+  <div id="big" class="big" hidden>
+    <div class="big-head"><h2 id="big-title"></h2><button type="button" id="big-round" class="primary">Add round</button><button type="button" id="close-big">Close</button></div>
+    <div id="big-grid" class="big-grid"></div>
+  </div>
+
+  <dialog id="round-dialog" aria-labelledby="round-title">
+    <form id="round-form" autocomplete="off">
+      <h2 id="round-title"></h2>
+      <div id="round-rows"></div>
+      <p id="round-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" data-close>Cancel</button>
+        <button type="button" id="delete-round">Delete round</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="finish-dialog" aria-labelledby="finish-title">
+    <h2 id="finish-title"></h2>
+    <ol id="finish-list" class="standings"></ol>
+    <div class="actions">
+      <button type="button" id="save-game" class="primary">Save and finish</button>
+      <button type="button" data-close>Keep playing</button>
+      <button type="button" id="drop-game">Finish without saving</button>
+    </div>
+  </dialog>
+
+  <dialog id="ask-dialog" aria-labelledby="ask-text">
+    <p id="ask-text"></p>
+    <div class="actions"><button type="button" id="ask-yes" class="primary"></button><button type="button" data-close>Cancel</button></div>
+  </dialog>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
