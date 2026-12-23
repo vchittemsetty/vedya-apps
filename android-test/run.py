@@ -84,7 +84,7 @@ for app, last in APPS.items():
         for c in ("Red", "Red", "Blue", "Green"): tap(c, exact=True, last=True)
         tap("Check", exact=True); ok(app, "guess is scored", wait("8 more tries", 8)); shot(f"{app}-2-guess")
     if app == "hangman":
-for l in "EARS": tap(f"Letter {l}", exact=True)
+        for l in "EARS": tap(f"Letter {l}", exact=True)
         left = [x for x in texts() if "wrong guess" in x]
         shot(f"{app}-2-letters")
         word = [x for x in texts() if "blank" in x or (len(x) > 4 and " " in x and x.replace(" ", "").isalpha() and max(map(len, x.split())) == 1)]
