@@ -1,68 +1,13 @@
-"""Drives each app on an Android emulator through adb and saves screenshots to out/."""
-import re, subprocess, sys, time
-from pathlib import Path
-import xml.etree.ElementTree as ET
+"""Tests the apps without ads and saves screenshots to out/. Name apps to test only those."""
+import sys, time
+from phone import *
 
-OUT = Path("out"); OUT.mkdir(exist_ok=True)
 APPS = {"sudoku": "sudoku", "kids-math": "kidsmath", "code-breaker": "codebreaker", "hangman": "hangman", "all-in-one-math": "allinonemath"}
-fails = []
-
-
-def adb(*a, raw=False):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=90)
-    return r.stdout if raw else r.stdout.decode(errors="ignore")
-
-
-def sh(cmd): return adb("shell", cmd)
-
-
-def nodes():
-    for _ in range(6):
-        sh("uiautomator dump /sdcard/u.xml")
-        x = adb("exec-out", "cat", "/sdcard/u.xml")
-        try:
-            return [(n.get("text") or n.get("content-desc") or "", n.get("bounds"), n.get("package")) for n in ET.fromstring(x).iter("node")]
-        except ET.ParseError:
-            time.sleep(1)
-    return []
-
-
-def texts(): return [t for t, _, _ in nodes() if t]
-
-
-def wait(text, secs=40):
-    end = time.time() + secs
-    while time.time() < end:
-        if any(text in t for t in texts()): return True
-        time.sleep(1)
-    return False
-
-
-def tap(text, exact=False, last=False):
-    hit = [b for t, b, _ in nodes() if (t == text if exact else text in t)]
-    if not hit: return False
-    x1, y1, x2, y2 = map(int, re.findall(r"\d+", hit[-1 if last else 0]))
-    sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); time.sleep(1.2)
-    return True
-
-
-def shot(name): (OUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", raw=True))
-
-
-def ok(app, what, good):
-    print(("PASS" if good else "FAIL"), app, "-", what, flush=True)
-    if not good: fails.append(f"{app}: {what}"); shot(f"{app}-FAIL-{len(fails)}")
-
-
-def front(pkg): return pkg in sh("dumpsys activity activities | grep -E 'ResumedActivity'")
-def start(pkg): sh(f"am start -W -n {pkg}/com.vmcapps.shell.MainActivity")
-def back(): sh("input keyevent 4"); time.sleep(1.5)
-
-
 FIRST = {"sudoku": "VMC Sudoku", "kids-math": "What do you want", "code-breaker": "Guess the hidden", "hangman": "wrong guesses left", "all-in-one-math": "Set up practice"}
 sh("settings put system accelerometer_rotation 0; settings put global hide_error_dialogs 1")
 adb("logcat", "-c")
 for app, last in APPS.items():
+    if sys.argv[1:] and app not in sys.argv[1:]: continue
     pkg = "com.vmcapps." + last
     adb("install", "-r", f"android-test/apk/{app}.apk")
     start(pkg)
@@ -106,9 +51,4 @@ for app, last in APPS.items():
         for _ in range(3): back()
         ok(app, "Back leaves the app", not front(pkg))
     sh(f"am force-stop {pkg}")
-log = adb("logcat", "-d")
-(OUT / "logcat.txt").write_text(log)
-crash = [l for l in log.splitlines() if ("ANR in com.vmcapps" in l) or ("Process: com.vmcapps" in l)]
-ok("all", "no crashes or freezes " + "; ".join(crash)[:300], not crash)
-print("\n".join(l for l in log.splitlines() if "chromium" in l and "CONSOLE" in l)[:2000])
-sys.exit(bool(fails))
+finish()
