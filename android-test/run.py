@@ -84,7 +84,11 @@ for app, last in APPS.items():
         for c in ("Red", "Red", "Blue", "Green"): tap(c, exact=True, last=True)
         tap("Check", exact=True); ok(app, "guess is scored", wait("8 more tries", 8)); shot(f"{app}-2-guess")
     if app == "hangman":
-        tap("e", exact=True) or tap("E", exact=True); tap("a", exact=True) or tap("A", exact=True); shot(f"{app}-2-letters")
+for l in "EARS": tap(f"Letter {l}", exact=True)
+        left = [x for x in texts() if "wrong guess" in x]
+        shot(f"{app}-2-letters")
+        word = [x for x in texts() if "blank" in x or (len(x) > 4 and " " in x and x.replace(" ", "").isalpha() and max(map(len, x.split())) == 1)]
+        ok(app, f"letters count {left} {word}", bool(left) and ("6 wrong" not in left[0] or any(c in " ".join(word).lower().replace("blank", "") for c in "ears")))
     if app == "all-in-one-math":
         tap("Start", exact=True); ok(app, "practice starts", wait("Problem 1 of 20", 8))
         tap("7", exact=True); tap("Check", exact=True); time.sleep(3)
@@ -93,7 +97,11 @@ for app, last in APPS.items():
         sh("input tap 350 560"); time.sleep(2); shot(f"{app}-2-keyboard"); sh("input keyevent 111")
 
     sh("cmd uimode night yes"); time.sleep(3); shot(f"{app}-3-dark"); ok(app, "survives dark mode", front(pkg)); sh("cmd uimode night no"); time.sleep(2)
-    sh("settings put system user_rotation 1"); time.sleep(3); shot(f"{app}-4-landscape"); ok(app, "survives rotation", front(pkg)); sh("settings put system user_rotation 0"); time.sleep(2)
+    before = sorted(x for x in texts() if x.startswith("Row "))
+    sh("settings put system user_rotation 1; cmd window user-rotation lock 1; cmd window set-user-rotation lock 1; wm user-rotation lock 1"); time.sleep(4)
+    im = adb("exec-out", "screencap", "-p", raw=True); w, h = int.from_bytes(im[16:20], "big"), int.from_bytes(im[20:24], "big")
+    ok(app, f"screen turned sideways {w}x{h}", w > h); shot(f"{app}-4-landscape"); ok(app, "survives rotation", front(pkg)); sh("settings put system user_rotation 0; cmd window user-rotation lock 0; cmd window set-user-rotation lock 0; wm user-rotation lock 0"); time.sleep(3)
+    ok(app, "content still there after turning back", bool(texts()) and sorted(x for x in texts() if x.startswith("Row ")) == before)
     if app == "kids-math" or app == "hangman":
         for _ in range(3): back()
         ok(app, "Back leaves the app", not front(pkg))
