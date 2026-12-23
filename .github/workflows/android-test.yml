@@ -28,10 +28,7 @@ jobs:
           pgrep -f qemu-system || exit 1
           timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Test
-        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/ads.py
-      - name: Shell without ads
-        if: always()
-        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/run.py kids-math
+        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/privacy.py
       - name: Pictures
         if: always()
         run: python3 -m venv v && v/bin/pip -q install pillow && v/bin/python android-test/sheet.py
