@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [36]
-        app: [pi, pj, pk, pl, pm, pn, po, pq]
+        app: [pr, ps, pt, pu, pv, pw]
         memory: [2048]
     steps:
       - uses: actions/checkout@v4
