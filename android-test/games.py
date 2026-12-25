@@ -19,6 +19,12 @@ for app in sys.argv[1:]:
     for _ in range(3):
         if not tap("Start", exact=True): break
     time.sleep(2); shot(f"{app}-2-game")
+    now = "English"
+    for n, lang in enumerate(["తెలుగు", "हिन्दी", "தமிழ்", "ಕನ್ನಡ", "नेपाली", "English"]):
+        listed = tap(now, exact=True)
+        time.sleep(1); listed and n == 0 and shot(f"{app}-lang-list")
+        ok(app, f"language list changes to {lang}", listed and tap(lang, exact=True)); now = lang
+        time.sleep(1.5); shot(f"{app}-lang-{n}")
     turn(True); shot(f"{app}-3-landscape"); ok(app, "survives turning", front(pkg)); turn(False)
     for _ in range(8):
         if tap("Remove ads"): break
