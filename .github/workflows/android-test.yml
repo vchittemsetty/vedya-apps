@@ -12,6 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         api: [36]
+        app: [paramapada, dhadi]
+        memory: [2048, 4096]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
@@ -23,12 +25,10 @@ jobs:
           IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
           (yes || true) | sdkmanager "emulator" "platform-tools" "$IMG" > /dev/null
           echo no | avdmanager create avd -n t -k "$IMG" -d pixel_5
-          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emu.log 2>&1 &
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory ${{ matrix.memory }} > emu.log 2>&1 &
           sleep 15; cat emu.log | tail -20; ls -l /dev/kvm
           pgrep -f qemu-system || exit 1
           timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Test
-        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/games.py paramapada pulimeka
-      - name: Pictures
-        if: always()
-        run: python3 -m venv v && v/bin/pip -q install pillow && v/bin/python android-test/sheet.py
+        timeout-minutes: 8
+        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/diag.py ${{ matrix.app }}
