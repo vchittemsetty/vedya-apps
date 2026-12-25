@@ -1,6 +1,6 @@
 """Finds out why an app doesn't open: keeps the device log running from before the start."""
 import subprocess, sys, time
-app = sys.argv[1]; pkg = f"com.vmcapps.{app}"
+app = sys.argv[1]; pkg = "com.vmcapps.paramapada"
 def adb(*a, t=60):
     try: return subprocess.run(["adb", *a], capture_output=True, timeout=t).stdout.decode(errors="ignore")
     except subprocess.TimeoutExpired: return f"TIMEOUT {a}\n"
@@ -18,3 +18,5 @@ i = next((k for k, l in enumerate(L) if "START u0" in l and pkg in l), 0)
 print("LINES", len(L), "from", i)
 K = re.compile(r"vmcapps|lowmem|lmkd|died|ANR|chromium|FATAL|DEBUG|crash|Watchdog|gralloc|OutOf|E/")
 print("\n".join([l for l in L[i:] if K.search(l)][:150]))
+
+print("TAIL"); print("\n".join(L[-40:]))

@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         api: [36]
-        app: [paramapada, dhadi]
-        memory: [2048, 4096]
+        app: [pa, pb, pc, pd, pe, pf, pg, ph]
+        memory: [2048]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
