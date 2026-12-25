@@ -8,7 +8,11 @@ fails = []
 
 
 def adb(*a, raw=False):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=90)
+    try:
+        r = subprocess.run(["adb", *a], capture_output=True, timeout=90)
+    except subprocess.TimeoutExpired:
+        print("SLOW adb", *a, flush=True)
+        return b"" if raw else ""
     return r.stdout if raw else r.stdout.decode(errors="ignore")
 
 

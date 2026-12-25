@@ -9,7 +9,10 @@ for app in sys.argv[1:]:
     banner = lambda: "Banner loaded" in adb("logcat", "-d", "-s", "Ads:*")
     adb("install", "-r", f"android-test/apk/{app}-pretend.apk")
     adb("logcat", "-c"); start(pkg, "GameActivity")
-    ok(app, "opens on the new game box", wait("Start"))
+    opened = wait("Start")
+    ok(app, "opens on the new game box", opened)
+    if not opened:
+        print(sh("logcat -d | grep -iE 'vmcapps|crash|lowmemory|lmkd|died|ANR|Render|chromium|FATAL' | tail -60"), sh("top -b -n 1 -m 12"), sh("free -m"))
     end = time.time() + 60
     while time.time() < end and not banner(): time.sleep(1)
     ok(app, "test banner loads", banner()); time.sleep(2); shot(f"{app}-1-new")
@@ -25,4 +28,5 @@ for app in sys.argv[1:]:
     ok(app, "paying turns the ads off", (tap("PAY") or tap("Pay")) and wait("Ads are off", 10)); shot(f"{app}-5-paid")
     sh(f"am force-stop {pkg}"); adb("logcat", "-c"); start(pkg, "GameActivity"); time.sleep(12)
     ok(app, "no ads after reopening", front(pkg) and not banner()); shot(f"{app}-6-reopened")
+    adb("uninstall", pkg)
 finish()
