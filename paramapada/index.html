@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC Paramapada Sopanam</title>
+  <meta name="description" content="Paramapada Sopana Patam, the Telugu snakes and ladders, with cowrie shells or dice. For 2 to 6 players, in English, Telugu, Hindi, Tamil, Kannada or Nepali.">
+  <meta name="theme-color" content="#4a1552">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="languages.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="players.css">
+</head>
+<body>
+  <main>
+    <div class="head"><h1 data-t="title"></h1><select id="lang" class="lang"></select><button type="button" id="new" data-t="newGame"></button></div>
+    <svg id="board" role="img"></svg>
+    <div class="side">
+      <ol id="players"></ol>
+      <div class="turn">
+        <button type="button" id="throw"><span id="pieces" aria-hidden="true"></span><span id="throw-word"></span></button>
+        <div class="tell"><p id="who"></p><p id="clock" role="timer" hidden></p><p id="say" role="status" aria-live="polite"></p><button type="button" id="room" hidden></button></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="more"><div>
+    <h2 data-t="how"></h2>
+    <ul id="rules"></ul>
+    <button type="button" id="full-open"></button>
+    <p id="about" data-t="about"></p>
+    <h2 data-t="board"></h2>
+    <ul id="ends"></ul>
+  </div></section>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="dlg-head"><h2 id="dt" data-t="newGame"></h2><select class="lang"></select></div>
+    <fieldset id="mode-box"><legend data-t="who"></legend><div class="seg">
+      <label><input type="radio" name="mode" value="l" checked><span data-t="here"></span></label>
+      <label><input type="radio" name="mode" value="o"><span data-t="far"></span></label>
+    </div><div class="seg" id="any">
+      <label><input type="radio" name="mode" value="a"><span data-t="any"></span></label>
+    </div></fieldset>
+    <div id="count-box">
+      <div class="count"><span id="pl" data-t="people"></span><button type="button" data-n="people" data-d="-1">−</button><output id="people" aria-live="polite"></output><button type="button" data-n="people" data-d="1">+</button></div>
+      <div class="count"><span id="cl" data-t="cpus"></span><button type="button" data-n="cpus" data-d="-1">−</button><output id="cpus" aria-live="polite"></output><button type="button" data-n="cpus" data-d="1">+</button></div>
+    </div>
+    <fieldset id="how-box" hidden><legend data-t="how2"></legend><div class="seg">
+      <label><input type="radio" name="how" value="new" checked><span data-t="newRoom"></span></label>
+      <label><input type="radio" name="how" value="join"><span data-t="joinRoom"></span></label>
+    </div></fieldset>
+    <fieldset id="code-box" hidden><legend data-t="code"></legend>
+      <input id="code-in" lang="en" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+      <p id="code-hint" data-t="codeHint"></p>
+    </fieldset>
+    <fieldset id="dice-box"><legend data-t="dice"></legend><div class="seg">
+      <label><input type="radio" name="dice" value="shells" checked><span data-t="shells"></span></label>
+      <label><input type="radio" name="dice" value="die"><span data-t="die"></span></label>
+    </div></fieldset>
+    <fieldset id="rule-box"><legend data-t="rule"></legend>
+      <label class="tick"><input type="checkbox" name="again" checked><span data-t="extra"></span></label>
+    </fieldset>
+    <p id="note" role="status"></p>
+    <div class="acts"><button type="button" id="no" data-t="cancel"></button><button type="button" id="go" class="main" data-t="start"></button></div>
+  </dialog>
+
+  <dialog id="code-dlg" aria-labelledby="ct">
+    <h2 id="ct" data-t="code"></h2>
+    <p id="code" lang="en"></p>
+    <p id="send" data-t="sendCode"></p>
+    <p id="joined" role="status"></p>
+    <p id="wait-begin" data-t="waitBegin"></p>
+    <div class="acts"><button type="button" id="copy"></button><button type="button" id="code-ok" data-t="ok"></button><button type="button" id="begin" class="main" data-t="begin"></button></div>
+  </dialog>
+
+  <dialog id="full-dlg" aria-labelledby="ft">
+    <h2 id="ft"></h2>
+    <p id="full-trial" data-t="fullTrial"></p>
+    <ul id="full-list"></ul>
+    <p id="full-say" role="status"></p>
+    <a id="full-link" class="button main" target="_blank" rel="noopener" data-t="fullLink"></a>
+    <button type="button" id="full-buy" class="main"></button>
+    <div class="acts"><button type="button" id="full-restore"></button><button type="button" id="full-no"></button></div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="words.js"></script>
+  <script src="text.js"></script>
+  <script src="board.js"></script>
+  <script src="service.js"></script>
+  <script src="online.js"></script>
+  <script src="players.js"></script>
+  <script src="store.js"></script>
+  <script src="full.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

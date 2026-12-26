@@ -1,0 +1,49 @@
+{
+  "name": "VMC Paramapada Sopanam",
+  "short_name": "Paramapada",
+  "description": "Paramapada Sopana Patam, the Telugu snakes and ladders, with cowrie shells or dice, in English, Telugu, Hindi, Tamil, Kannada or Nepali.",
+  "id": "/vedya-apps/paramapada/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff3d6",
+  "theme_color": "#1d2f63",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/narrow-1.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Paramapada Sopanam board"
+    },
+    {
+      "src": "screenshots/wide-1.png",
+      "sizes": "1366x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Paramapada Sopanam board"
+    }
+  ]
+}
