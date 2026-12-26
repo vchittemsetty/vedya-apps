@@ -21,7 +21,8 @@ for app in sys.argv[1:]:
     time.sleep(2); shot(f"{app}-2-game")
     turn(True); time.sleep(6); shot(f"{app}-3-landscape")
     ok(app, "changes to Tamil sideways", tap("English", exact=True) and tap("தமிழ்", exact=True)); time.sleep(5); shot(f"{app}-3-landscape-tamil")
-    ok(app, "changes back", tap("தமிழ்", exact=True) and tap("English", exact=True)); time.sleep(3); ok(app, "survives turning", front(pkg)); turn(False)
+    ok(app, "survives turning", front(pkg)); turn(False)  # sideways, the list scrolls and hides English
+    ok(app, "changes back to English", tap("தமிழ்", exact=True) and tap("English", exact=True)); time.sleep(2)
     for _ in range(8):
         if tap("Remove ads"): break
         sh("input swipe 100 1000 100 500 300"); time.sleep(1)
