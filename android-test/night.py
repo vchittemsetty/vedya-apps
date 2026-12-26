@@ -29,8 +29,12 @@ ok(app, "saves the round", tap("Save", exact=True) and wait("1st", 10)); shot(f"
 ok(app, "the screen may sleep on the scores", not awake())
 ok(app, "opens the big screen", tap("Big screen") and wait("Close", 10)); shot(f"{app}-h-big")
 ok(app, "the big screen stays on", awake())
-turn(True); shot(f"{app}-i-big-sideways"); ok(app, "Add round shows sideways", tap("Add round") and wait("Round 2", 10)); shot(f"{app}-j-round-sideways"); back()
-back(); turn(False); ok(app, "Back closes the big screen", front(pkg) and wait("Finish game", 10)); ok(app, "the screen may sleep again", not awake())
+turn(True); shot(f"{app}-i-big-sideways"); ok(app, "Add round shows sideways", tap("Add round") and wait("Round 2", 10)); shot(f"{app}-j-round-sideways")
+for _ in range(3):  # the keyboard, the round and the big screen
+    seen = texts()
+    if "Finish game" in seen and "Close" not in seen: break
+    back()
+turn(False); ok(app, "Back closes the big screen", front(pkg) and wait("Finish game", 10)); ok(app, "the screen may sleep again", not awake())
 ok(app, "opens the timer", tap("Timer", exact=True) and wait("Time per turn", 10)); shot(f"{app}-k-timer")
 for _ in range(11): tap("Less time")
 ok(app, "starts the timer", tap("Start", exact=True)); ok(app, "the timer keeps the screen on", awake()); shot(f"{app}-l-timer-running")
