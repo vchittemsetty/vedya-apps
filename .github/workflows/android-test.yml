@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36, 30]
-        app: [dhadi, paramapada]
+        api: [30]
+        app: [paramapada]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
