@@ -19,7 +19,9 @@ for app in sys.argv[1:]:
     for _ in range(3):
         if not tap("Start", exact=True): break
     time.sleep(2); shot(f"{app}-2-game")
-    turn(True); shot(f"{app}-3-landscape"); time.sleep(8); shot(f"{app}-3-landscape-later"); turn(False); time.sleep(3); shot(f"{app}-3-back"); turn(True); time.sleep(8); shot(f"{app}-3-second"); ok(app, "survives turning", front(pkg)); turn(False)
+    turn(True); time.sleep(6); shot(f"{app}-3-landscape")
+    ok(app, "changes to Tamil sideways", tap("English", exact=True) and tap("தமிழ்", exact=True)); time.sleep(5); shot(f"{app}-3-landscape-tamil")
+    ok(app, "changes back", tap("தமிழ்", exact=True) and tap("English", exact=True)); time.sleep(3); ok(app, "survives turning", front(pkg)); turn(False)
     for _ in range(8):
         if tap("Remove ads"): break
         sh("input swipe 100 1000 100 500 300"); time.sleep(1)
