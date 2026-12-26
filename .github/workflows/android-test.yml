@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [36, 30]
-        app: [chess.py]
+        app: [night.py]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
