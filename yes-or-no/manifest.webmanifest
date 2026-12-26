@@ -2,7 +2,7 @@
   "name": "Vedya Yes or No",
   "short_name": "Yes or No",
   "description": "A simple random decision maker for when you can't decide. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/yes-or-no/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

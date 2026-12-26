@@ -2,7 +2,7 @@
   "name": "Vedya Hangman",
   "short_name": "Hangman",
   "description": "Classic word guessing with over 850 words in 16 categories. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/hangman/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

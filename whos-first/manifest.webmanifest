@@ -2,7 +2,7 @@
   "name": "Vedya Who's First",
   "short_name": "Who's First",
   "description": "Pick a fair, random playing order for any game, for 1 to 12 players. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/whos-first/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,7 +2,7 @@
   "name": "VMC Game Night",
   "short_name": "Game Night",
   "description": "Score sheet, turn order, turn timer and dice for any board or card game. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/game-night/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,7 +2,7 @@
   "name": "KIDS Multiplication Game",
   "short_name": "Multiplication",
   "description": "KIDS Multiplication Game: Learn your times tables with picture help. Three levels, picture hints, stars and sounds. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/kids-multiplication/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,7 +2,7 @@
   "name": "KIDS Subtraction Game",
   "short_name": "Subtraction",
   "description": "KIDS Subtraction Game: Take away and find what is left. Three levels, picture hints, stars and sounds. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/kids-subtraction/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

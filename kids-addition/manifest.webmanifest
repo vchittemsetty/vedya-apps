@@ -2,7 +2,7 @@
   "name": "KIDS Addition Game",
   "short_name": "Addition",
   "description": "KIDS Addition Game: Practice adding numbers, one star at a time. Three levels, picture hints, stars and sounds. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/kids-addition/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

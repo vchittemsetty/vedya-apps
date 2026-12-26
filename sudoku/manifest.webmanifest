@@ -2,7 +2,7 @@
   "name": "Sunny Sudoku",
   "short_name": "Sudoku",
   "description": "Classic 9x9 Sudoku with four difficulty levels, pencil notes, hints and auto-save. Works offline.",
-  "id": "./",
+  "id": "/vedya-apps/sudoku/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

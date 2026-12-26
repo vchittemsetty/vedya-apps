@@ -2,7 +2,7 @@
   "name": "KIDS Division Game",
   "short_name": "Division",
   "description": "KIDS Division Game: Share into equal groups and find how many each. Three levels, picture hints, stars and sounds. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/kids-division/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

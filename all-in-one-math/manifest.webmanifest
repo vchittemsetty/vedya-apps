@@ -2,7 +2,7 @@
   "name": "Vedya All-in-One Math",
   "short_name": "Math",
   "description": "Unlimited addition, subtraction, multiplication and division practice for every age, with a review of every answer. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/all-in-one-math/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
