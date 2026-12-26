@@ -1,4 +1,5 @@
 // Connection to a game room. Used by every VMC game that can be played online.
+// game: its name on the service, or a function that gives it.
 // on.message(data): the room sent something. on.lost(): dropped, trying again. on.end(code): stopped for good (0 = could not reach it).
 function Online(url, game, on) {
   let ws = null, code = '', hello = null, tries = 0, retry = 0, limit = 0, heard = 0, active = false, joined = false;
@@ -12,7 +13,7 @@ function Online(url, game, on) {
   }
   function open() {
     clearTimeout(retry);
-    const s = ws = new WebSocket(`${url}/${code ? 'join' : 'new'}/${game}${code ? '/' + code : ''}`);
+    const s = ws = new WebSocket(`${url}/${code ? 'join' : 'new'}/${typeof game === 'function' ? game() : game}${code ? '/' + code : ''}`);
     limit = setTimeout(() => drop(s, 0), 10000);
     s.onopen = () => s.send(JSON.stringify(hello));
     s.onclose = (e) => drop(s, e.code);

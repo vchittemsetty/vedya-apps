@@ -54,6 +54,8 @@ html:not(:lang(en)) .tray { font-size: 14px; }
 .hand i { flex: none; width: 24px; height: 24px; margin-left: -13px; background: url(white.webp) center / 118% no-repeat; }
 .hand.b i { background-image: url(black.webp); }
 #board { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* Safari gives the board its full square here, not the height its row has, so it slid under the lower tray. */
+@media (max-width: 679.98px), (orientation: portrait) { #board { height: auto; min-height: 0; align-self: stretch; } }
 .foot { display: grid; gap: 10px; }
 .acts { display: flex; gap: 10px; }
 .acts button { flex: 1; }

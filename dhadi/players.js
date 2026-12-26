@@ -68,7 +68,7 @@ function Players(url, game, how) {
 
   // ---- The connection to the hall. Open only while this box is open. ----
   function connect(first) {
-    drop(); show('wait'); const s = ws = new WebSocket(`${url}/hall/${game}`);
+    drop(); show('wait'); const s = ws = new WebSocket(`${url}/hall/${typeof game === 'function' ? game() : game}`);
     limit = setTimeout(() => lost(s), 10000);
     s.onopen = () => { clearTimeout(limit); if (first) s.send(JSON.stringify(first)); else if (saved.token) s.send(JSON.stringify({ t: 'token', token: saved.token })); else show('in'); };
     s.onclose = () => lost(s); s.onmessage = (e) => { if (s === ws && e.data !== 'pong') heard(JSON.parse(e.data)); };
