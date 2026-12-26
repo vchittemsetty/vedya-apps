@@ -1,0 +1,156 @@
+/* The look: a carved stone board with rice-flour lines, in a village by day or by night. */
+:root {
+  --ink: #3d0c14; --card: #fff6df; --rim: #e2a93f; --ground: #e8ad5c; --tall: url(day-tall.svg); --wide: url(day-wide.svg);
+  --btn: #8d1c30; --btn-low: #56101d; --btn-ink: #fff3d6; --card-low: #d6a758; --hot: #ffc928;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --ink: #ffe9c4; --card: #35203f; --rim: #b97a35; --ground: #1c1229; --tall: url(night-tall.svg); --wide: url(night-wide.svg);
+  --btn: #ffb52e; --btn-low: #b8691a; --btn-ink: #35101a; --card-low: #150b1d;
+} }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { color-scheme: light dark; background: #76192a; }
+body { margin: 0; background: var(--ground) var(--tall) top center / 100% max(100svh, 640px) no-repeat; color: var(--ink); font: 500 17px/1.45 "Baloo 2", "Baloo Tammudu 2", "Trebuchet MS", sans-serif; }
+:lang(te) { line-height: 1.6; }
+h1, h2 { line-height: 1.15; margin: 0; font-weight: 700; }
+h1 { font-size: 32px; }
+h2 { font-size: 26px; }
+p { margin: 0; }
+button { font: inherit; font-weight: 700; line-height: 1.15; min-height: 46px; padding: 8px 16px; border-radius: 14px; border: 2px solid var(--rim); background: var(--card); color: var(--ink); box-shadow: 0 3px 0 var(--card-low); cursor: pointer; }
+button.main { border-color: transparent; background: var(--btn); color: var(--btn-ink); box-shadow: 0 3px 0 var(--btn-low); }
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-low); }
+button.plain { border-color: transparent; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 4px; width: 100%; margin-top: 8px; }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The shadow in the board picture may reach past the edge of a small screen. */
+main { overflow: hidden; max-width: 1040px; margin: auto; padding: 14px 16px 20px; display: grid; align-content: start; grid-template: auto minmax(250px, 640px) auto / minmax(0, 1fr); gap: 10px; height: clamp(500px, 100svh, 890px); }
+/* The line under the English name. Together they are as tall as the button beside them, so the board keeps its place. */
+#sub { font-size: 16px; font-weight: 700; line-height: 1.1; }
+#sub:empty { display: none; }
+:lang(en) > body h1 { line-height: 0.95; }
+/* The board takes whatever height the words leave. These languages need two lines to say whose turn it is, so both are kept free. */
+html:not(:lang(en)) #say { font-size: 17px; min-height: 55px; }
+html:not(:lang(en)) .count > span { font-size: 14px; }
+:lang(ta) > body h1 { font-size: 25px; }
+.title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; }
+#say { font-size: 19px; font-weight: 700; min-height: 40px; line-height: 1.25; display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 8px; border-radius: 14px; border: 2px solid var(--rim); background: var(--card); }
+#say::before { content: ""; flex: none; width: 30px; height: 30px; background: url(goat.webp) center / contain no-repeat; }
+#clock { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.head { position: relative; }
+#clock { position: absolute; right: 14px; bottom: 7px; padding-left: 8px; background: var(--card); }
+#clock.low { color: #c0261c; }
+#say[data-side="t"]::before { background-image: url(tiger.webp); }
+.lesson #say { min-height: 81px; }
+.count { display: flex; gap: 10px; line-height: 1.15; }
+.count > span { flex: 1 1 auto; display: flex; align-items: center; gap: 6px; padding: 2px 10px 2px 6px; border-radius: 14px; background: var(--card); font-size: 15px; }
+.count b { flex: none; font-size: 22px; white-space: nowrap; }
+.count img { flex: none; }
+.foot { display: grid; gap: 10px; }
+.acts { display: flex; gap: 10px; }
+.acts button { flex: 1; }
+#board { display: block; width: 100%; height: 100%; touch-action: manipulation; overflow: visible; user-select: none; -webkit-user-select: none; }
+
+.pt { fill: transparent; cursor: default; }
+.pt.on { cursor: pointer; }
+.pt:focus { outline: none; }
+.pt:focus-visible { stroke: #fff; stroke-width: 4; }
+.go { fill: var(--hot); stroke: #7a2b00; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: pulse 1.1s ease-in-out infinite alternate; }
+.pc, .gone { transition: transform 0.28s ease-out; }
+#dots, #marks, #pcs { pointer-events: none; }
+.pc ellipse, .gone ellipse { fill: #0007; }
+.pc image, .gone image { transform-origin: 0 0; transition: transform 0.15s; }
+.pc.up image { transform: translateY(-5px) scale(1.13); }
+.pc.drop image { animation: drop 0.34s ease-in; }
+.pc.hop image { animation: hop 0.3s ease-in-out; }
+.pc.won image { animation: won 0.5s ease-in-out 6 alternate; }
+.gone { opacity: 0; transition: opacity 0.2s 0.2s; }
+.gone image { animation: gone 0.4s ease-in forwards; }
+.ring { fill: none; stroke: var(--hot); stroke-width: 5; }
+.last { fill: #ffc92850; stroke: #ffd75e; stroke-width: 3; }
+.kill { fill: #ff3b1f40; stroke: #ff5a3d; stroke-width: 6; }
+@keyframes pulse { from { transform: scale(0.8); } to { transform: scale(1.1); } }
+@keyframes drop { from { transform: translateY(-34px) scale(1.5); opacity: 0; } 70% { transform: scale(0.92); opacity: 1; } }
+@keyframes hop { 50% { transform: translateY(-14px) scale(1.2); } }
+@keyframes won { to { transform: translateY(-9px) scale(1.08); } }
+@keyframes gone { 30% { transform: scale(1.15); } to { transform: rotate(50deg) scale(0.2); } }
+.petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.petals i { position: absolute; top: -24px; width: var(--s); height: calc(var(--s) * 1.4); border-radius: 80% 10% 80% 10%; animation: fall 3s linear both; }
+@keyframes fall { to { transform: translate(var(--x), calc(100vh + 48px)) rotate(var(--r)); } }
+
+/* The painted doorstep between the game and the rules: turmeric, with rice-flour and kumkum marks. */
+#more { background: #76192a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath fill='%23f2a81d' d='M0 0H44V22H0Z'/%3E%3Cpath fill='none' stroke='%23fff6df' stroke-width='2.5' d='M0 11 11 3 22 11 33 3 44 11 33 19 22 11 11 19Z'/%3E%3Cg fill='%23a3142a'%3E%3Ccircle cx='11' cy='11' r='3'/%3E%3Ccircle cx='33' cy='11' r='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x; color: #ffe9c4; padding: 50px 16px 44px; }
+#more > div { max-width: 1008px; margin: auto; }
+#more button { background: #8f2a3d; border-color: #f2a81d; color: #ffe9c4; box-shadow: 0 3px 0 #4d0d19; }
+#more :focus-visible { outline-color: #ffe9c4; }
+#more ul { padding-left: 20px; max-width: 66ch; }
+#more li { margin: 8px 0; }
+#record-box { margin-top: 32px; }
+table { border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 6px 18px 6px 0; text-align: left; font-weight: 500; }
+thead th, td { font-weight: 700; }
+
+dialog { border: 3px solid var(--rim); border-radius: 20px; padding: 20px; background: var(--card); color: var(--ink); width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 20px); overflow: auto; }
+dialog::backdrop { background: rgb(28 5 9 / 0.7); }
+fieldset { border: 0; padding: 0; margin: 12px 0 0; }
+legend { font-weight: 700; padding: 0 0 4px; }
+.seg { display: flex; gap: 6px; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg span { display: grid; place-items: center; text-align: center; height: 100%; min-height: 46px; padding: 4px; border: 2px solid var(--rim); border-radius: 12px; font-size: 16px; line-height: 1.2; }
+.seg input:checked + span { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+.seg [name="mode"][value="g"] + span, .seg [name="mode"][value="t"] + span, .seg [name="side"] + span { grid-auto-flow: column; justify-content: center; gap: 6px; }
+.seg [value="g"] + span::before, .seg [value="t"] + span::before { content: ""; width: 34px; height: 34px; background: url(goat.webp) center / contain no-repeat; }
+.seg [value="t"] + span::before { background-image: url(tiger.webp); }
+.seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.seg.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wide { grid-column: 1 / -1; }
+#code-in { font: inherit; font-size: 28px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; width: 100%; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 12px; background: transparent; color: var(--ink); }
+#code { font-size: 48px; font-weight: 700; letter-spacing: 0.16em; line-height: 1.4; user-select: text; -webkit-user-select: text; }
+.locked span::after { content: ""; position: absolute; top: 6px; right: 6px; width: 12px; height: 14px; background: currentColor; -webkit-mask: var(--lock) center / contain no-repeat; mask: var(--lock) center / contain no-repeat; }
+.locked { --lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath fill-rule='evenodd' d='M1 6H2V4A4 4 0 0 1 10 4V6H11Q12 6 12 7V13Q12 14 11 14H1Q0 14 0 13V7Q0 6 1 6ZM4 6H8V4A2 2 0 0 0 4 4Z'/%3E%3C/svg%3E"); }
+#full-dlg ul { padding-left: 20px; margin: 12px 0; }
+#full-dlg li { margin: 6px 0; }
+#full-trial { margin-top: 8px; font-weight: 700; }
+#full-say { font-weight: 700; margin: 12px 0; }
+#full-say:empty { display: none; }
+#full-buy, .button { width: 100%; }
+.button { display: grid; place-items: center; box-sizing: border-box; min-height: 48px; padding: 8px 16px; border-radius: 14px; font-weight: 700; text-align: center; text-decoration: none; background: var(--btn); color: var(--btn-ink); }
+#full-open { margin-left: 8px; }
+#note { font-weight: 700; margin-top: 12px; }
+#note:empty { display: none; }
+dialog .acts { margin-top: 18px; }
+
+@media (min-width: 680px) {
+  body { font-size: 19px; background-image: var(--wide); background-size: 100% 100svh; }
+  main { height: auto; grid-template: auto 1fr / minmax(0, 1fr) 270px; column-gap: 28px; padding-top: 24px; }
+  #board { grid-area: 1 / 1 / 3 / 2; height: calc(100svh - 48px); max-height: 1000px; }
+  .head, .foot { grid-column: 2; align-content: start; }
+  .head { display: grid; gap: 14px; }
+  .title { flex-direction: column; align-items: flex-start; margin: 0; }
+  .count { flex-direction: column; }
+  .count > span, html:not(:lang(en)) .count > span { font-size: 18px; padding: 6px 12px 6px 8px; }
+  h1 { font-size: 44px; }
+  :lang(ta) > body h1 { font-size: 36px; }
+  html:lang(ta) body #say { font-size: 19px; }
+  html:lang(ta) .acts button { padding: 8px 6px; font-size: 17px; }
+  #sub { font-size: 24px; margin-top: 4px; }
+  #say, .lesson #say, html:not(:lang(en)) #say { font-size: 23px; min-height: 92px; padding: 8px 14px; }
+  #say::before { width: 44px; height: 44px; }
+}
+@media (min-width: 680px) and (orientation: portrait) { #board { height: auto; aspect-ratio: 520 / 810; } }
+@media (min-width: 680px) and (orientation: portrait) { body { background-image: var(--tall); } }
+/* A phone on its side is wide but short. */
+@media (min-width: 680px) and (max-height: 500px) {
+  main { padding-top: 12px; }
+  #board { height: calc(100svh - 24px); min-height: 0; }
+  .head, .foot { gap: 8px; }
+  .title { flex-direction: row; align-items: center; }
+  h1 { font-size: 30px; white-space: nowrap; }
+  html:not(:lang(en)) h1 { font-size: 22px; white-space: normal; }
+  #sub { font-size: 16px; margin-top: 0; }
+  #say, .lesson #say, html:not(:lang(en)) #say { font-size: 19px; min-height: 60px; }
+  #say::before { width: 34px; height: 34px; }
+  .count > span, html:not(:lang(en)) .count > span { font-size: 16px; padding: 2px 10px 2px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pc, .pc image, .gone image, .go { transition: none; animation: none !important; } }

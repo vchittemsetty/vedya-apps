@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC Puli Meka</title>
+  <meta name="description" content="Puli Meka, the Telugu tigers and goats board game. Play the computer or a friend, in English, Telugu, Hindi, Tamil, Kannada or Nepali, on three traditional boards.">
+  <meta name="theme-color" content="#76192a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="languages.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="players.css">
+</head>
+<body>
+  <main>
+    <div class="head">
+      <div class="title"><div><h1 data-t="title"></h1><p id="sub" data-t="sub"></p></div><select id="lang" class="lang"></select></div>
+      <p id="lesson-no" hidden></p>
+      <p id="say" role="status" aria-live="polite"></p>
+      <p id="clock" role="timer" hidden></p>
+    </div>
+    <svg id="board" role="group"></svg>
+    <div class="foot">
+      <p class="count" id="count"><span><img src="goat.webp" alt="" width="34" height="34"><b id="hand"></b> <span data-t="toPlace"></span></span><span><img src="tiger.webp" alt="" width="34" height="34"><b id="cap"></b> <span data-t="captured"></span></span></p>
+      <div class="acts" id="game-acts"><button type="button" id="undo" data-t="undo"></button><button type="button" id="room" hidden></button><button type="button" id="new" class="main" data-t="newGame"></button></div>
+      <div class="acts" id="lesson-acts" hidden><button type="button" id="leave" data-t="leave"></button><button type="button" id="next" class="main"></button></div>
+    </div>
+  </main>
+
+  <section id="more"><div>
+    <h2 data-t="how"></h2>
+    <ul id="rules"></ul>
+    <button type="button" id="learn" data-t="learn"></button>
+    <button type="button" id="full-open"></button>
+    <div id="record-box" hidden><h2 data-t="record"></h2><table id="record"></table></div>
+  </div></section>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="dlg-head"><h2 id="dt" data-t="newGame"></h2><select class="lang"></select></div>
+    <fieldset><legend data-t="who"></legend><div class="seg pairs">
+      <label><input type="radio" name="mode" value="g" checked><span data-t="asGoats"></span></label>
+      <label><input type="radio" name="mode" value="t"><span data-t="asTigers"></span></label>
+      <label><input type="radio" name="mode" value="2"><span data-t="two"></span></label>
+      <label id="far"><input type="radio" name="mode" value="o"><span data-t="far"></span></label>
+      <label id="any" class="wide"><input type="radio" name="mode" value="a"><span data-t="any"></span></label>
+    </div></fieldset>
+    <fieldset id="how-box" hidden><legend data-t="how2"></legend><div class="seg">
+      <label><input type="radio" name="how" value="new" checked><span data-t="newRoom"></span></label>
+      <label><input type="radio" name="how" value="join"><span data-t="joinRoom"></span></label>
+    </div></fieldset>
+    <fieldset id="side-box" hidden><legend data-t="side2"></legend><div class="seg">
+      <label><input type="radio" name="side" value="g" checked><span data-t="goats"></span></label>
+      <label><input type="radio" name="side" value="t"><span data-t="tigers"></span></label>
+    </div></fieldset>
+    <fieldset id="code-box" hidden><legend data-t="code"></legend>
+      <input id="code-in" lang="en" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+      <p id="code-hint" data-t="codeHint"></p>
+    </fieldset>
+    <fieldset id="level-box"><legend data-t="level"></legend><div class="seg">
+      <label><input type="radio" name="level" value="1"><span data-t="easy"></span></label>
+      <label><input type="radio" name="level" value="2" checked><span data-t="medium"></span></label>
+      <label><input type="radio" name="level" value="3"><span data-t="hard"></span></label>
+    </div></fieldset>
+    <fieldset id="board-box"><legend data-t="board"></legend><div class="seg pairs">
+      <label><input type="radio" name="board" value="twin" checked><span data-t="twin"></span></label>
+      <label><input type="radio" name="board" value="peak"><span data-t="peak"></span></label>
+      <label class="wide"><input type="radio" name="board" value="bagh"><span data-t="bagh"></span></label>
+    </div></fieldset>
+    <fieldset id="target-box"><legend data-t="target"></legend><div class="seg" id="targets"></div></fieldset>
+    <p id="note" role="status"></p>
+    <div class="acts"><button type="button" id="no" data-t="cancel"></button><button type="button" id="go" class="main" data-t="start"></button></div>
+    <button type="button" id="learn-first" class="plain" data-t="learn"></button>
+  </dialog>
+
+  <dialog id="code-dlg" aria-labelledby="ct">
+    <h2 id="ct" data-t="code"></h2>
+    <p id="code" lang="en"></p>
+    <p data-t="sendCode"></p>
+    <div class="acts"><button type="button" id="copy"></button><button type="button" id="code-ok" class="main" data-t="ok"></button></div>
+  </dialog>
+
+  <dialog id="full-dlg" aria-labelledby="ft">
+    <h2 id="ft"></h2>
+    <p id="full-trial" data-t="fullTrial"></p>
+    <ul id="full-list"></ul>
+    <p id="full-say" role="status"></p>
+    <a id="full-link" class="button main" target="_blank" rel="noopener" data-t="fullLink"></a>
+    <button type="button" id="full-buy" class="main"></button>
+    <div class="acts"><button type="button" id="full-restore"></button><button type="button" id="full-no"></button></div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="words.js"></script>
+  <script src="text.js"></script>
+  <script src="service.js"></script>
+  <script src="online.js"></script>
+  <script src="players.js"></script>
+  <script src="store.js"></script>
+  <script src="full.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
