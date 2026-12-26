@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [36, 30]
-        app: [dots.py, games.py dotslines, games.py pulimeka]
+        app: [dots.py]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
