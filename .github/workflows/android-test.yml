@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [36, 30]
-        app: [dots, games]
+        app: [dots.py, games.py dotslines, games.py pulimeka]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
@@ -30,7 +30,7 @@ jobs:
           timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Test
         timeout-minutes: 9
-        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/${{ matrix.app }}.py dotslines
+        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 android-test/${{ matrix.app }}
       - name: Emulator log
         if: always()
         run: tail -60 emu.log; pgrep -a qemu | cut -c1-80; ls -la /tmp/android-*/ | head -20

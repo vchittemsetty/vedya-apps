@@ -22,7 +22,7 @@ for app in sys.argv[1:]:
     now = "English"
     for n, lang in enumerate(["తెలుగు", "हिन्दी", "தமிழ்", "ಕನ್ನಡ", "नेपाली", "English"]):
         listed = tap(now, exact=True)
-        time.sleep(1); listed and n == 0 and shot(f"{app}-lang-list")
+        wait(lang, 5); time.sleep(1); listed and n == 0 and shot(f"{app}-lang-list")
         ok(app, f"language list changes to {lang}", listed and tap(lang, exact=True)); now = lang
         time.sleep(4); shot(f"{app}-lang-{n}")
     turn(True); time.sleep(6); shot(f"{app}-3-landscape")
