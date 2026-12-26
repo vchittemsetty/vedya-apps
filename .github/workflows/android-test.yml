@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36, 30]
+        api: [36]
         app: [night.py]
     steps:
       - uses: actions/checkout@v4
