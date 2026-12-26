@@ -48,6 +48,8 @@ html:not(:lang(en)) #say { font-size: 17px; min-height: 55px; }
 .mark { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 3px; border: 2px solid; border-radius: 4px; color: var(--pen); font: 700 19px/1 Kalam, "Baloo 2", "Baloo Tammudu 2", sans-serif; }
 #tray1 { grid-row: 1; } #board { grid-row: 2; } #tray0 { grid-row: 3; }
 #board { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* Older browsers give the board the height of the whole sheet, which hides the last row of dots. Placing it in its own row avoids that. */
+@media (max-width: 679px), (orientation: portrait) { .sheet { position: relative; } #board { position: absolute; top: 0; left: 0; grid-row: 2 / 3; } }
 .foot { display: grid; gap: 10px; }
 .acts { display: flex; gap: 10px; }
 .acts button { flex: 1; }
