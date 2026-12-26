@@ -24,3 +24,4 @@
 #players-dlg .dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0; } #players-dlg .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--p-ink); animation: players-dot 1s ease-in-out infinite alternate; } #players-dlg .dots i:nth-child(2) { animation-delay: 0.3s; } #players-dlg .dots i:nth-child(3) { animation-delay: 0.6s; }
 @keyframes players-dot { from { opacity: 0.2; transform: scale(0.7); } }
 @media (prefers-reduced-motion: reduce) { #players-dlg .dots i { animation: none; } }
+#players-dlg .rules { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; color: inherit; font-weight: 700; text-align: center; text-decoration: underline; }

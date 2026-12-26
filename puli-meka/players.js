@@ -17,6 +17,8 @@ function Players(url, game, how) {
   };
   const button = (text, on, cls = '', more = {}) => el('button', { type: 'button', className: cls, on, ...more }, text);
   const field = (id, label, more, hint) => el('div', { className: 'field' }, el('label', { htmlFor: 'p-' + id }, label), el('input', { id: 'p-' + id, autocapitalize: 'none', spellcheck: false, required: true, 'aria-describedby': hint ? 'p-' + id + '-hint' : '', ...more }), hint && el('p', { id: 'p-' + id + '-hint', className: 'hint' }, hint));
+  // Microsoft wants the rules for usernames to be reachable inside the game.
+  const rules = () => el('a', { className: 'rules', href: 'https://vchittemsetty.github.io/vedya-apps/privacy.html#rules', target: '_blank', rel: 'noopener' }, w().rules);
   const NAME = { type: 'text', maxLength: 14, autocomplete: 'username', lang: 'en' }, PASS = { type: 'password', maxLength: 64, lang: 'en' };
   const val = (id) => box.querySelector('#p-' + id).value;
   const form = (send, ...kids) => el('form', { noValidate: true, on: (e) => { e.preventDefault(); if (box.querySelector('.busy')) return; say = ''; send(); } }, ...kids);
@@ -30,7 +32,7 @@ function Players(url, game, how) {
       return [w().title, [
         el('div', { className: 'tabs' }, ...['signup', 'login'].map((t) => button(w()[t], () => { const n = val('name'); tab = t; say = ''; show('in'); box.querySelector('#p-name').value = n; }, t === tab ? 'main' : '', { 'aria-pressed': String(t === tab) }))),
         form(go, field('name', w().name, NAME, make && w().nameHint), field('pass', w().pass, { ...PASS, autocomplete: make ? 'new-password' : 'current-password' }, make && w().passHint), note(), el('button', { className: 'main wide-b' }, make ? w().make : w().login)),
-        !make && button(w().forgot, () => { say = ''; show('reset'); }, 'plain')]];
+        !make && button(w().forgot, () => { say = ''; show('reset'); }, 'plain'), rules()]];
     },
     reset: () => [w().forgot, [el('p', {}, w().resetText), form(() => ask({ t: 'reset', name: val('name').trim(), code: val('code'), pass: val('pass') }), field('name', w().name, NAME), field('code', w().code, { type: 'text', maxLength: 20, autocomplete: 'off', lang: 'en' }), field('pass', w().newPass, { ...PASS, autocomplete: 'new-password' }, w().passHint), note(), el('button', { className: 'main wide-b' }, w().reset)), button(w().back, () => { tab = 'login'; say = ''; show('in'); }, 'plain')]],
     spare: () => [w().spareTitle, [el('p', {}, w().spareText), el('p', { className: 'spare', lang: 'en' }, spare), el('div', { className: 'acts' }, button(w().copy, async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(spare); b.textContent = w().copied; } catch { getSelection().selectAllChildren(box.querySelector('.spare')); } }), button(w().spareOk, () => { spare = ''; lobby(); }, 'main'))]],
@@ -50,7 +52,7 @@ function Players(url, game, how) {
       card(), note(),
       saved.last && el('div', { className: 'part' }, el('p', {}, fill(w().last, { n: saved.last.name })), el('div', { className: 'acts' }, button(w().block, () => ask({ t: 'block', game: saved.last.id })), button(w().report, () => ask({ t: 'report', game: saved.last.id })))),
       el('div', { className: 'part stack' }, button(w().change, () => { say = ''; show('change'); }), button(w().unblock, () => ask({ t: 'unblock' })), button(w().logout, () => { ask({ t: 'logout', token: saved.token }); keep({ token: '' }); }), button(w().del, () => { say = ''; show('del'); }, 'risk')),
-      button(w().back, () => { say = ''; lobby(); }, 'plain')]],
+      rules(), button(w().back, () => { say = ''; lobby(); }, 'plain')]],
     change: () => [w().change, [form(() => { then = 'changed'; ask({ t: 'password', pass: val('old'), next: val('pass') }); }, field('old', w().nowPass, { ...PASS, autocomplete: 'current-password' }), field('pass', w().newPass, { ...PASS, autocomplete: 'new-password' }, w().passHint), note(), el('button', { className: 'main wide-b' }, w().change)), button(w().back, () => { say = ''; show('account'); }, 'plain')]],
     del: () => [w().del, [el('p', {}, w().delText), form(() => ask({ t: 'delete', pass: val('pass') }), field('pass', w().pass, { ...PASS, autocomplete: 'current-password' }), note(), el('button', { className: 'risk wide-b' }, w().delYes)), button(w().back, () => { say = ''; show('account'); }, 'plain')]],
   };
