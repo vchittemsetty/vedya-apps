@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC Dots &amp; Lines</title>
+  <meta name="description" content="Dots &amp; Lines, the pen and paper game also known as dots and boxes. Play the computer, a friend or anyone online, in English, Telugu, Hindi, Tamil, Kannada or Nepali.">
+  <meta name="theme-color" content="#1f4aa8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="languages.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="players.css">
+</head>
+<body>
+  <main>
+    <div class="head">
+      <div class="title"><h1 id="name"></h1><select id="lang" class="lang"></select></div>
+      <p id="lesson-no" hidden></p>
+      <p id="say" role="status" aria-live="polite"></p>
+      <p id="clock" role="timer" hidden></p>
+    </div>
+    <div class="sheet">
+      <p class="tray" id="tray1"></p>
+      <svg id="board" role="group">
+        <defs>
+          <pattern id="hatch1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 7H14"/></pattern>
+          <pattern id="hatch2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 7H14"/></pattern>
+        </defs>
+        <rect id="paper" rx="5"/><g id="tape"><path d="M-52 -14L50 -17L53 13L-49 16Z"/></g>
+        <g id="boxes"></g><g id="lines"></g><g id="dots"></g><g id="pts"></g>
+      </svg>
+      <p class="tray" id="tray0"></p>
+    </div>
+    <div class="foot">
+      <div class="acts" id="game-acts"><button type="button" id="undo" data-t="undo"></button><button type="button" id="room" hidden></button><button type="button" id="new" class="main" data-t="newGame"></button></div>
+      <div class="acts" id="lesson-acts" hidden><button type="button" id="leave" data-t="leave"></button><button type="button" id="next" class="main"></button></div>
+    </div>
+  </main>
+
+  <section id="more"><div>
+    <h2 data-t="how"></h2>
+    <ul id="rules"></ul>
+    <button type="button" id="learn" data-t="learn"></button>
+    <button type="button" id="full-open"></button>
+    <p id="about" data-t="about"></p>
+    <div id="record-box" hidden><h2 data-t="record"></h2><table id="record"></table></div>
+  </div></section>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="dlg-head"><h2 id="dt" data-t="newGame"></h2><select class="lang"></select></div>
+    <fieldset><legend data-t="who"></legend><div class="seg">
+      <label><input type="radio" name="mode" value="c" checked><span data-t="computer"></span></label>
+      <label><input type="radio" name="mode" value="2"><span data-t="two"></span></label>
+      <label id="far"><input type="radio" name="mode" value="o"><span data-t="far"></span></label>
+    </div><div class="seg" id="any">
+      <label><input type="radio" name="mode" value="a"><span data-t="any"></span></label>
+    </div></fieldset>
+    <fieldset id="how-box" hidden><legend data-t="how2"></legend><div class="seg">
+      <label><input type="radio" name="how" value="new" checked><span data-t="newRoom"></span></label>
+      <label><input type="radio" name="how" value="join"><span data-t="joinRoom"></span></label>
+    </div></fieldset>
+    <fieldset id="level-box"><legend data-t="level"></legend><div class="seg">
+      <label><input type="radio" name="level" value="1"><span data-t="easy"></span></label>
+      <label><input type="radio" name="level" value="2" checked><span data-t="medium"></span></label>
+      <label><input type="radio" name="level" value="3"><span data-t="hard"></span></label>
+    </div></fieldset>
+    <fieldset id="first-box"><legend data-t="first"></legend><div class="seg">
+      <label><input type="radio" name="me" value="0" checked><span data-t="meFirst"></span></label>
+      <label><input type="radio" name="me" value="1"><span data-t="themFirst"></span></label>
+    </div></fieldset>
+    <fieldset id="code-box" hidden><legend data-t="code"></legend>
+      <input id="code-in" lang="en" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+      <p id="code-hint" data-t="codeHint"></p>
+    </fieldset>
+    <fieldset id="size-box"><legend data-t="style"></legend><div class="seg">
+      <label><input type="radio" name="size" value="quick"><span data-t="size_quick"></span></label>
+      <label><input type="radio" name="size" value="paper" checked><span data-t="size_paper"></span></label>
+      <label><input type="radio" name="size" value="big"><span data-t="size_big"></span></label>
+    </div></fieldset>
+    <fieldset id="letter-box"><legend data-t="letters"></legend><div class="letters">
+      <input id="letter0" class="p1" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <span id="letter-two"><input id="letter1" class="p2" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></span>
+    </div></fieldset>
+    <p id="note" role="status"></p>
+    <div class="acts"><button type="button" id="no" data-t="cancel"></button><button type="button" id="go" class="main" data-t="start"></button></div>
+    <button type="button" id="learn-first" class="plain" data-t="learn"></button>
+  </dialog>
+
+  <dialog id="code-dlg" aria-labelledby="ct">
+    <h2 id="ct" data-t="code"></h2>
+    <p id="code" lang="en"></p>
+    <p data-t="sendCode"></p>
+    <div class="acts"><button type="button" id="copy"></button><button type="button" id="code-ok" class="main" data-t="ok"></button></div>
+  </dialog>
+
+  <dialog id="full-dlg" aria-labelledby="ft">
+    <h2 id="ft"></h2>
+    <p id="full-trial" data-t="fullTrial"></p>
+    <ul id="full-list"></ul>
+    <p id="full-say" role="status"></p>
+    <a id="full-link" class="button main" target="_blank" rel="noopener" data-t="fullLink"></a>
+    <button type="button" id="full-buy" class="main"></button>
+    <div class="acts"><button type="button" id="full-restore"></button><button type="button" id="full-no"></button></div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="words.js"></script>
+  <script src="text.js"></script>
+  <script src="service.js"></script>
+  <script src="online.js"></script>
+  <script src="players.js"></script>
+  <script src="store.js"></script>
+  <script src="full.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

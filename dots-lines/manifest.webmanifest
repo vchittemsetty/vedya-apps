@@ -1,0 +1,49 @@
+{
+  "name": "VMC Dots & Lines",
+  "short_name": "Dots & Lines",
+  "description": "Dots & Lines, the pen and paper game also known as dots and boxes. Play the computer, a friend or anyone online, in English, Telugu, Hindi, Tamil, Kannada or Nepali.",
+  "id": "/vedya-apps/dots-lines/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f3e8",
+  "theme_color": "#1f4aa8",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/narrow-1.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dots & Lines board"
+    },
+    {
+      "src": "screenshots/wide-1.png",
+      "sizes": "1366x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dots & Lines board"
+    }
+  ]
+}
