@@ -2,7 +2,7 @@
   "name": "Vedya Code Breaker",
   "short_name": "Code Breaker",
   "description": "Crack the secret color code using logic, with black and white peg clues. Three levels. Works offline, no ads.",
-  "id": "./",
+  "id": "/vedya-apps/code-breaker/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
