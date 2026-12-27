@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC 13 Card Rummy</title>
+  <meta name="description" content="13 card Indian rummy for 2 to 6 players, with points and no money. In English, Telugu, Hindi, Tamil, Kannada or Nepali.">
+  <meta name="theme-color" content="#5a2413">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="languages.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="players.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="s0" viewBox="0 0 24 24"><path d="M12 1.500C9 6.500 2 9.500 2 14.500a5 5 0 0 0 8.800 3.200C10.700 20 9.800 21.500 8 22.500h8c-1.800-1-2.700-2.500-2.800-4.800A5 5 0 0 0 22 14.500C22 9.500 15 6.500 12 1.500Z"/></symbol>
+    <symbol id="s1" viewBox="0 0 24 24"><path d="M12 22C8 17.500 1.500 13.500 1.500 8A5.500 5.500 0 0 1 12 5.500 5.500 5.500 0 0 1 22.500 8C22.500 13.500 16 17.500 12 22Z"/></symbol>
+    <symbol id="s2" viewBox="0 0 24 24"><path d="M12 1.500a5 5 0 0 0-4.300 7.600A5.100 5.100 0 1 0 10.800 17.400C10.700 20 9.800 21.500 8 22.500h8c-1.800-1-2.700-2.500-2.800-5.100A5.100 5.100 0 1 0 16.300 9.100 5 5 0 0 0 12 1.500Z"/></symbol>
+    <symbol id="s3" viewBox="0 0 24 24"><path d="M12 1C14.500 5.500 17.500 9 21 12c-3.500 3-6.500 6.500-9 11C9.500 18.500 6.500 15 3 12 6.500 9 9.500 5.500 12 1Z"/></symbol>
+    <symbol id="s4" viewBox="0 0 24 24"><path d="M12 1.500 15.100 8.500 22.700 9.300 17 14.400 18.600 21.900 12 18 5.400 21.900 7 14.400 1.300 9.300 8.900 8.500Z"/></symbol>
+  </defs></svg>
+  <main>
+    <div class="head"><h1 data-t="title"></h1><select id="lang" class="lang"></select><button type="button" id="new" data-t="newGame"></button></div>
+    <ol id="players"></ol>
+    <div id="table">
+      <button type="button" id="stock"><span class="pic"></span><small data-t="closed"></small></button>
+      <button type="button" id="pile"><span class="pic"></span><small data-t="open"></small></button>
+      <div id="wild"><span class="pic"></span><small data-t="joker"></small></div>
+    </div>
+    <div class="tell"><p id="who"></p><p id="clock" role="timer" hidden></p><p id="say" role="status" aria-live="polite"></p><button type="button" id="room" hidden></button></div>
+    <div id="hand" role="group"></div>
+    <div class="does">
+      <button type="button" id="arrange" data-t="arrange"></button>
+      <button type="button" id="group" data-t="group"></button>
+      <button type="button" id="throw" class="main" data-t="throw"></button>
+      <button type="button" id="show" class="main" data-t="show"></button>
+      <button type="button" id="fold"></button>
+    </div>
+  </main>
+
+  <section id="more"><div>
+    <h2 data-t="how"></h2>
+    <ul id="rules"></ul>
+    <button type="button" id="full-open"></button>
+    <p id="about" data-t="about"></p>
+  </div></section>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="dlg-head"><h2 id="dt" data-t="newGame"></h2><select class="lang"></select></div>
+    <fieldset id="mode-box"><legend data-t="who"></legend><div class="seg">
+      <label><input type="radio" name="mode" value="l" checked><span data-t="here"></span></label>
+      <label><input type="radio" name="mode" value="o"><span data-t="far"></span></label>
+    </div><div class="seg" id="any">
+      <label><input type="radio" name="mode" value="a"><span data-t="any"></span></label>
+    </div></fieldset>
+    <div id="count-box">
+      <div class="count"><span id="cl" data-t="cpus"></span><button type="button" data-n="cpus" data-d="-1">−</button><output id="cpus" aria-live="polite"></output><button type="button" data-n="cpus" data-d="1">+</button></div>
+    </div>
+    <fieldset id="how-box" hidden><legend data-t="how2"></legend><div class="seg">
+      <label><input type="radio" name="how" value="new" checked><span data-t="newRoom"></span></label>
+      <label><input type="radio" name="how" value="join"><span data-t="joinRoom"></span></label>
+    </div></fieldset>
+    <fieldset id="code-box" hidden><legend data-t="code"></legend>
+      <input id="code-in" lang="en" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+      <p id="code-hint" data-t="codeHint"></p>
+    </fieldset>
+    <fieldset id="level-box"><legend data-t="level"></legend><div class="seg">
+      <label><input type="radio" name="level" value="1"><span data-t="easy"></span></label>
+      <label><input type="radio" name="level" value="2" checked><span data-t="medium"></span></label>
+      <label><input type="radio" name="level" value="3"><span data-t="hard"></span></label>
+    </div></fieldset>
+    <fieldset id="rule-box"><legend data-t="length"></legend><div class="seg">
+      <label><input type="radio" name="limit" value="0" checked><span data-t="one"></span></label>
+      <label><input type="radio" name="limit" value="101"><span class="to"></span></label>
+      <label><input type="radio" name="limit" value="201"><span class="to"></span></label>
+    </div><p class="sub" id="limit-say"></p></fieldset>
+    <p id="note" role="status"></p>
+    <div class="acts"><button type="button" id="no" data-t="cancel"></button><button type="button" id="go" class="main" data-t="start"></button></div>
+  </dialog>
+
+  <dialog id="code-dlg" aria-labelledby="ct">
+    <h2 id="ct" data-t="code"></h2>
+    <p id="code" lang="en"></p>
+    <p id="send" data-t="sendCode"></p>
+    <p id="joined" role="status"></p>
+    <p id="wait-begin" data-t="waitBegin"></p>
+    <div class="acts"><button type="button" id="copy"></button><button type="button" id="code-ok" data-t="ok"></button><button type="button" id="begin" class="main" data-t="begin"></button></div>
+  </dialog>
+
+  <dialog id="deal-dlg" aria-labelledby="et">
+    <h2 id="et" tabindex="-1"></h2>
+    <p id="deal-rate"></p>
+    <ol id="deal-list"></ol>
+    <div class="acts"><button type="button" id="deal-no" data-t="seeTable"></button><button type="button" id="deal-ok" class="main"></button></div>
+  </dialog>
+
+  <dialog id="full-dlg" aria-labelledby="ft">
+    <h2 id="ft"></h2>
+    <p id="full-trial" data-t="fullTrial"></p>
+    <ul id="full-list"></ul>
+    <p id="full-say" role="status"></p>
+    <a id="full-link" class="button main" target="_blank" rel="noopener" data-t="fullLink"></a>
+    <button type="button" id="full-buy" class="main"></button>
+    <div class="acts"><button type="button" id="full-restore"></button><button type="button" id="full-no"></button></div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="words.js"></script>
+  <script src="text.js"></script>
+  <script src="service.js"></script>
+  <script src="online.js"></script>
+  <script src="players.js"></script>
+  <script src="store.js"></script>
+  <script src="full.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
