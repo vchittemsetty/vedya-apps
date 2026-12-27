@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VMC Ripples Unlimited</title>
+  <meta name="description" content="Your screen becomes a pond, a lake, a river or the sea. Touch it for ripples, swipe for tides, and draw circles for a hurricane.">
+  <meta name="theme-color" content="#0b2a30">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <canvas id="water" role="img" tabindex="0"></canvas>
+  <h1 id="name"></h1>
+  <p id="tip" role="status" aria-live="polite"></p>
+  <button type="button" id="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>
+  <nav id="scenes"></nav>
+  <dialog id="sheet" aria-labelledby="sheet-name">
+    <header><h2 id="sheet-name" data-t="settings"></h2><button type="button" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <fieldset><legend data-t="time"></legend><div class="seg" id="times"></div></fieldset>
+    <fieldset><legend data-t="sound"></legend><div class="seg" id="sounds"></div></fieldset>
+    <label class="row"><span data-t="language"></span><select id="lang"></select></label>
+    <h3 data-t="how"></h3>
+    <dl id="how"></dl>
+  </dialog>
+  <p id="sorry" hidden></p>
+  <script src="text.js"></script>
+  <script src="shaders.js"></script>
+  <script src="water.js"></script>
+  <script src="life.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
