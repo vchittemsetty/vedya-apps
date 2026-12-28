@@ -47,6 +47,10 @@ for app, last in APPS.items():
     im = adb("exec-out", "screencap", "-p", raw=True); w, h = int.from_bytes(im[16:20], "big"), int.from_bytes(im[20:24], "big")
     ok(app, f"screen turned sideways {w}x{h}", w > h); shot(f"{app}-4-landscape"); ok(app, "survives rotation", front(pkg)); sh("settings put system user_rotation 0; cmd window user-rotation lock 0; cmd window set-user-rotation lock 0; wm user-rotation lock 0"); time.sleep(3)
     ok(app, "content still there after turning back", bool(texts()) and sorted(x for x in texts() if x.startswith("Row ")) == before)
+    if app in ("kids-math", "all-in-one-math"):
+        sh(f"am force-stop {pkg}"); start(pkg); wait(FIRST[app])
+        ok(app, "the privacy link shows", tap("rivacy policy")); time.sleep(6); shot(f"{app}-5-privacy"); ok(app, "and opens the browser", not front(pkg))
+        start(pkg); wait(FIRST[app])
     if app == "kids-math" or app == "hangman":
         for _ in range(3): back()
         ok(app, "Back leaves the app", not front(pkg))
