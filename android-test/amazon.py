@@ -10,11 +10,16 @@ for app in sys.argv[1:]:
     ok(app, "opens on the new game box", wait("Start")); time.sleep(1); shot(f"{app}-1-new")
     tap("Start", exact=True); time.sleep(3); shot(f"{app}-2-game")
     ok(app, "the new game box closes", not any(t == "Start" for t in texts()))
-    ok(app, "changes to Telugu", tap("English", exact=True) and wait("తెలుగు", 8) and tap("తెలుగు", exact=True)); time.sleep(3); shot(f"{app}-3-telugu")
-    ok(app, "and back to English", tap("తెలుగు", exact=True) and wait("English", 8) and tap("English", exact=True)); time.sleep(3)
+    for now, lang in (("English", "తెలుగు"), ("తెలుగు", "English")):
+        opened = tap(now, exact=True); time.sleep(3); shot(f"{app}-3-list-{lang == 'English'}")
+        listed = [(t, b) for t, b, _ in nodes() if t in ("English", "తెలుగు")]
+        good = opened and tap(lang, exact=True, last=lang == "English"); time.sleep(3)
+        after = [t for t in texts() if t in ("English", "తెలుగు")]
+        ok(app, f"changes to {lang}: opened {opened}, listed {listed}, after {after}", good and after[:1] == [lang])
+    shot(f"{app}-3-language")
     ok(app, "sells nothing and shows no ads", bool(texts()) and not any(w in t for t in texts() for w in ("Remove ads", "Unlock", "$", "Ad privacy")))
     turn(True); time.sleep(5); shot(f"{app}-4-sideways"); ok(app, "survives turning", front(pkg)); turn(False); time.sleep(3)
-    sh(f"am force-stop {pkg}"); start(pkg); back_again = wait("New game", 20); shot(f"{app}-5-reopened")
+    sh(f"am force-stop {pkg}"); time.sleep(3); start(pkg); back_again = wait("New game", 20); shot(f"{app}-5-reopened")
     ok(app, "reopens on the game", front(pkg) and back_again)
     ok(app, "no crash", pkg not in sh("logcat -d -s AndroidRuntime:E"))
     adb("uninstall", pkg)
