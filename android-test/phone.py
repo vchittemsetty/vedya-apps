@@ -41,9 +41,12 @@ def wait(text, secs=40):
     return False
 
 
+SMALLEST = [60]  # in pixels; a tablet draws text with fewer pixels, so amazon.py lowers it
+
+
 def on_screen(bounds):  # a web page also lists what is scrolled out of view, with little height
     x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", bounds))
-    return y2 - y1 > 60 and x2 - x1 > 30
+    return y2 - y1 > SMALLEST[0] and x2 - x1 > 30
 
 
 def tap(text, exact=False, last=False):
