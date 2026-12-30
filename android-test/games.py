@@ -16,8 +16,10 @@ for app in sys.argv[1:]:
     end = time.time() + 60
     while time.time() < end and not banner(): time.sleep(1)
     ok(app, "test banner loads", banner()); time.sleep(2); shot(f"{app}-1-new")
-    for _ in range(3):
-        if not tap("Start", exact=True): break
+    for _ in range(5):  # on a small screen the button is reached by scrolling inside the box
+        if "New game" not in texts() or not any(t == "Start" for t in texts()): break
+        if not tap("Start", exact=True): sh("input swipe 500 1200 500 700 300"); time.sleep(1)
+    ok(app, "the game starts", not any(t == "Start" for t in texts()))
     time.sleep(2); shot(f"{app}-2-game")
     now = "English"
     for n, lang in enumerate(["తెలుగు", "हिन्दी", "தமிழ்", "ಕನ್ನಡ", "नेपाली", "English"]):
@@ -37,5 +39,9 @@ for app in sys.argv[1:]:
     ok(app, "paying turns the ads off", (tap("PAY") or tap("Pay")) and wait("Ads are off", 10)); shot(f"{app}-5-paid")
     sh(f"am force-stop {pkg}"); adb("logcat", "-c"); start(pkg, "GameActivity"); time.sleep(12)
     ok(app, "no ads after reopening", front(pkg) and not banner()); shot(f"{app}-6-reopened")
+    for _ in range(12):
+        if tap("Privacy policy", exact=True): break
+        sh("input swipe 100 1500 100 500 300"); time.sleep(1)
+    shot(f"{app}-7-end"); time.sleep(4); ok(app, "privacy policy opens outside the game", not front(pkg)); shot(f"{app}-8-privacy")
     adb("uninstall", pkg)
 finish()
