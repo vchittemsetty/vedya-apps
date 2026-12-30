@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 30]
-        app: ["amazon.py chess", "amazon.py rummy", "amazon.py astachemma", "amazon.py pachisu", "ripples.py"]
+        api: [36, 30]
+        app: ["ads.py", "games.py dhadi", "games.py astachemma"]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
