@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [34, 30]
-        app: ["fire.py run.py sudoku code-breaker hangman", "fire.py night.py", "fire.py stay.py"]
+        app: ["amazon.py chess rummy", "amazon.py astachemma pachisu", "ripples.py"]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
