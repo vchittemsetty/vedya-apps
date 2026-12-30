@@ -4,36 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vedya Apps</title>
-  <meta name="description" content="Simple, ad-free puzzle and learning apps for Windows by Vedya.">
+  <meta name="description" content="Ad-free Indian board games, card games, puzzles and learning apps by Venu Chittemsetty. Play in your browser or get them from the Microsoft Store.">
   <style>
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
     h1 { margin: 0 0 4px; }
-    p.lead { color: #64748b; margin: 0 0 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-    a.card { display: flex; gap: 12px; align-items: center; padding: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; text-decoration: none; color: inherit; }
-    a.card:hover { border-color: #94a3b8; }
-    a.card img { width: 48px; height: 48px; }
+    h2 { font-size: 1.1rem; margin: 28px 0 10px; color: #475569; }
+    p.lead { color: #64748b; margin: 0 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .card:hover { border-color: #94a3b8; }
+    a.play { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; font-weight: 600; }
+    a.play img { width: 48px; height: 48px; border-radius: 10px; }
+    .store { font-size: 0.85rem; }
+    a.store { color: #0067b8; text-decoration: none; }
+    a.store:hover { text-decoration: underline; }
+    .soon { color: #94a3b8; }
     footer { margin-top: 32px; color: #64748b; font-size: 0.9rem; }
-    @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #f1f5f9; } a.card { background: #1e293b; border-color: #334155; } }
+    @media (prefers-color-scheme: dark) { body { background: #0f172a; color: #f1f5f9; } h2 { color: #cbd5e1; } .card { background: #1e293b; border-color: #334155; } a.store { color: #60a5fa; } }
   </style>
 </head>
 <body>
   <main>
     <h1>Vedya Apps</h1>
-    <p class="lead">Simple, ad-free puzzle, learning and game night apps. Each one works offline and can be installed from your browser or the Microsoft Store.</p>
+    <p class="lead">Ad-free Indian board games, card games, puzzles and learning apps by Venu Chittemsetty. Tap a name to play in your browser, or get the app from the Microsoft Store for Windows.</p>
+    <h2>Board and card games</h2>
     <div class="grid">
-      <a class="card" href="sudoku/"><img src="sudoku/icons/icon-192.png" alt=""><span>Sunny Sudoku</span></a>
-      <a class="card" href="kids-addition/"><img src="kids-addition/icons/icon-192.png" alt=""><span>KIDS Addition Game</span></a>
-      <a class="card" href="kids-subtraction/"><img src="kids-subtraction/icons/icon-192.png" alt=""><span>KIDS Subtraction Game</span></a>
-      <a class="card" href="kids-multiplication/"><img src="kids-multiplication/icons/icon-192.png" alt=""><span>KIDS Multiplication Game</span></a>
-      <a class="card" href="kids-division/"><img src="kids-division/icons/icon-192.png" alt=""><span>KIDS Division Game</span></a>
-      <a class="card" href="whos-first/"><img src="whos-first/icons/icon-192.png" alt=""><span>Who's First</span></a>
-      <a class="card" href="code-breaker/"><img src="code-breaker/icons/icon-192.png" alt=""><span>Code Breaker</span></a>
-      <a class="card" href="hangman/"><img src="hangman/icons/icon-192.png" alt=""><span>Hangman</span></a>
-      <a class="card" href="yes-or-no/"><img src="yes-or-no/icons/icon-192.png" alt=""><span>Yes or No</span></a>
-      <a class="card" href="all-in-one-math/"><img src="all-in-one-math/icons/icon-192.png" alt=""><span>All-in-One Math</span></a>
-      <a class="card" href="game-night/"><img src="game-night/icons/icon-192.png" alt=""><span>Game Night</span></a>
+      <div class="card"><a class="play" href="puli-meka/"><img src="puli-meka/icons/icon-192.png" alt=""><span>Puli Meka</span></a><a class="store" href="https://apps.microsoft.com/detail/9P5K8QHH7BF8">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="dhadi/"><img src="dhadi/icons/icon-192.png" alt=""><span>Dhadi</span></a><a class="store" href="https://apps.microsoft.com/detail/9NFZ9FSHB3GB">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="dots-lines/"><img src="dots-lines/icons/icon-192.png" alt=""><span>Dots &amp; Lines</span></a><a class="store" href="https://apps.microsoft.com/detail/9PG3C8LDXH16">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="paramapada/"><img src="paramapada/icons/icon-192.png" alt=""><span>Paramapada Sopanam</span></a><a class="store" href="https://apps.microsoft.com/detail/9NMXS37ZGZDK">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="asta-chemma/"><img src="asta-chemma/icons/icon-192.png" alt=""><span>Asta Chemma</span></a><a class="store" href="https://apps.microsoft.com/detail/9NLCNHQ2LXP3">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="pachisu/"><img src="pachisu/icons/icon-192.png" alt=""><span>Pachisu</span></a><a class="store" href="https://apps.microsoft.com/detail/9NQPB723MPMX">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="rummy/"><img src="rummy/icons/icon-192.png" alt=""><span>13 Card Rummy</span></a><a class="store" href="https://apps.microsoft.com/detail/9NHDFBWX96D8">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="chess/"><img src="chess/icons/icon-192.png" alt=""><span>Anti Chess &amp; Chess</span></a><a class="store" href="https://apps.microsoft.com/detail/9MT5FSP4H0CN">Get it from the Microsoft Store</a></div>
+    </div>
+    <h2>Puzzles and word games</h2>
+    <div class="grid">
+      <div class="card"><a class="play" href="sudoku/"><img src="sudoku/icons/icon-192.png" alt=""><span>Sudoku</span></a><a class="store" href="https://apps.microsoft.com/detail/9NNFD1VGGCFV">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="code-breaker/"><img src="code-breaker/icons/icon-192.png" alt=""><span>Code Breaker</span></a><a class="store" href="https://apps.microsoft.com/detail/9PF018D8MW0D">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="hangman/"><img src="hangman/icons/icon-192.png" alt=""><span>Hangman</span></a><a class="store" href="https://apps.microsoft.com/detail/9P73L39LWKD2">Get it from the Microsoft Store</a></div>
+    </div>
+    <h2>Learning</h2>
+    <div class="grid">
+      <div class="card"><a class="play" href="all-in-one-math/"><img src="all-in-one-math/icons/icon-192.png" alt=""><span>All-in-One Math</span></a><a class="store" href="https://apps.microsoft.com/detail/9NPV8K8QBF32">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="kids-addition/"><img src="kids-addition/icons/icon-192.png" alt=""><span>Kids Addition</span></a><span class="store soon">Microsoft Store: coming soon</span></div>
+      <div class="card"><a class="play" href="kids-subtraction/"><img src="kids-subtraction/icons/icon-192.png" alt=""><span>Kids Subtraction</span></a><span class="store soon">Microsoft Store: coming soon</span></div>
+      <div class="card"><a class="play" href="kids-multiplication/"><img src="kids-multiplication/icons/icon-192.png" alt=""><span>Kids Multiplication</span></a><span class="store soon">Microsoft Store: coming soon</span></div>
+      <div class="card"><a class="play" href="kids-division/"><img src="kids-division/icons/icon-192.png" alt=""><span>Kids Division</span></a><span class="store soon">Microsoft Store: coming soon</span></div>
+    </div>
+    <h2>Game night and more</h2>
+    <div class="grid">
+      <div class="card"><a class="play" href="game-night/"><img src="game-night/icons/icon-192.png" alt=""><span>Game Night</span></a><a class="store" href="https://apps.microsoft.com/detail/9P639KZF77NC">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="whos-first/"><img src="whos-first/icons/icon-192.png" alt=""><span>Who Goes First</span></a><a class="store" href="https://apps.microsoft.com/detail/9NHV1CJ85STM">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="yes-or-no/"><img src="yes-or-no/icons/icon-192.png" alt=""><span>Yes or No</span></a><a class="store" href="https://apps.microsoft.com/detail/9N9V1N9RT6N1">Get it from the Microsoft Store</a></div>
+      <div class="card"><a class="play" href="ripples-unlimited/"><img src="ripples-unlimited/icons/icon-192.png" alt=""><span>Ripples Unlimited</span></a><span class="store soon">Microsoft Store: coming soon</span></div>
     </div>
     <footer><a href="privacy.html">Privacy policy</a></footer>
   </main>
