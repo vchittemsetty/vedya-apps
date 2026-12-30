@@ -8,6 +8,11 @@ sh("settings put system accelerometer_rotation 0; settings put global hide_error
 MOVES = {"chess": ["e2", "e4"], "rummy": ["Closed"], "astachemma": ["Throw"], "pachisu": ["Throw"]}
 middle = lambda b: (lambda v: ((v[0] + v[2]) // 2, (v[1] + v[3]) // 2))([int(n) for n in re.findall(r"\d+", b)])
 
+def why(pkg):  # when an app has gone to the home screen, say what closed it
+    if front(pkg): return
+    keep = [l for l in sh("logcat -d -b main,system,crash,events").splitlines() if any(k in l for k in ("am_kill", "Killing", "has died", "Force stopping"))]
+    print("\n".join("WHY " + l[:230] for l in keep[-25:]))
+
 for app in sys.argv[1:]:
     pkg = f"com.vmcapps.{app}"
     adb("install", "-r", f"android-test/apk/{app}-amazon.apk"); adb("logcat", "-c"); start(pkg)
@@ -29,7 +34,7 @@ for app in sys.argv[1:]:
         sh(f"input keyevent {key}" + f"; input keyevent {key}" * (app in MOVES)); time.sleep(1); sh("input keyevent 66"); time.sleep(3); shot(f"{app}-3-{lang}")
         ok(app, f"changes to {lang}", telugu() == want)
     ok(app, "sells nothing and shows no ads", bool(texts()) and not any(w in t for t in texts() for w in ("Remove ads", "Unlock", "$", "Ad privacy")))
-    turn(True); time.sleep(5); shot(f"{app}-4-sideways"); ok(app, "survives turning", front(pkg)); turn(False); time.sleep(3)
+    turn(True); time.sleep(5); shot(f"{app}-4-sideways"); ok(app, "survives turning", front(pkg)); why(pkg); turn(False); time.sleep(3)
     sh(f"am force-stop {pkg}"); time.sleep(3); start(pkg); back_again = wait("New game", 20); shot(f"{app}-5-reopened")
     ok(app, "reopens on the game", front(pkg) and back_again)
     ok(app, "no crash", pkg not in sh("logcat -d -s AndroidRuntime:E"))
