@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [30]
-        app: ["games.py pulimeka", "games.py dhadi", "games.py astachemma"]
+        app: ["link.py pulimeka dhadi astachemma"]
     steps:
       - uses: actions/checkout@v4
       - name: Boot emulator
