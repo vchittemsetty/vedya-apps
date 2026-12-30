@@ -39,9 +39,10 @@ for app in sys.argv[1:]:
     ok(app, "paying turns the ads off", (tap("PAY") or tap("Pay")) and wait("Ads are off", 10)); shot(f"{app}-5-paid")
     sh(f"am force-stop {pkg}"); adb("logcat", "-c"); start(pkg, "GameActivity"); time.sleep(12)
     ok(app, "no ads after reopening", front(pkg) and not banner()); shot(f"{app}-6-reopened")
+    SMALLEST[0] = 30  # one line of text
     for _ in range(12):
         if tap("Privacy policy", exact=True): break
         sh("input swipe 100 1500 100 500 300"); time.sleep(1)
-    shot(f"{app}-7-end"); time.sleep(4); ok(app, "privacy policy opens outside the game", not front(pkg)); shot(f"{app}-8-privacy")
+    shot(f"{app}-7-end"); time.sleep(4); ok(app, "privacy policy opens outside the game", not front(pkg)); shot(f"{app}-8-privacy"); SMALLEST[0] = 60
     adb("uninstall", pkg)
 finish()
