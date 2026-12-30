@@ -23,10 +23,10 @@ for app in sys.argv[1:]:
     y += 110 if int(sh("getprop ro.build.version.sdk")) < 31 else 0  # Android 11 has a taller status bar here
     telugu = lambda: any("\u0c00" <= c <= "\u0c7f" for t in texts() if "\u0c24\u0c46\u0c32" not in t for c in t)
     for lang, key, want in (("Telugu", 20, True), ("English", 19, False)):
-        here = app in MOVES and [b for t, b, _ in nodes() if t in ("English", "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41") and on_screen(b)]
+        here = app in MOVES and [b for t, b, _ in nodes() if any(w in t for w in ("English", "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41")) and on_screen(b)]
         if here: x, y = middle(here[0])
         sh(f"input tap {x} {y}"); time.sleep(2); shot(f"{app}-3-list-{lang}")
-        sh(f"input keyevent {key}"); time.sleep(1); sh("input keyevent 66"); time.sleep(3); shot(f"{app}-3-{lang}")
+        sh(f"input keyevent {key}" + f"; input keyevent {key}" * (app in MOVES)); time.sleep(1); sh("input keyevent 66"); time.sleep(3); shot(f"{app}-3-{lang}")
         ok(app, f"changes to {lang}", telugu() == want)
     ok(app, "sells nothing and shows no ads", bool(texts()) and not any(w in t for t in texts() for w in ("Remove ads", "Unlock", "$", "Ad privacy")))
     turn(True); time.sleep(5); shot(f"{app}-4-sideways"); ok(app, "survives turning", front(pkg)); turn(False); time.sleep(3)
