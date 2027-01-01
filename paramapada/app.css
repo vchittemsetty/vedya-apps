@@ -59,7 +59,7 @@ main { max-width: 1240px; margin: auto; padding: 6px 8px 10px; display: grid; gr
 #pieces.rolling > *:nth-child(2n) { animation-direction: reverse; animation-duration: 0.3s; }
 @keyframes roll { 25% { transform: translateY(-5px) rotate(90deg); } 50% { transform: rotate(180deg); } 75% { transform: translateY(4px) rotate(270deg); } to { transform: rotate(360deg); } }
 .tell { display: grid; gap: 2px; align-content: center; align-self: stretch; padding: 6px 12px; border-radius: 14px; border: 2px solid var(--rim); background: var(--card); }
-#who { font-weight: 700; font-size: 17px; line-height: 1.25; }
+#who { overflow-wrap: anywhere; font-weight: 700; font-size: 17px; line-height: 1.25; }
 .tell { position: relative; }
 #clock { position: absolute; top: 6px; right: 12px; font-weight: 700; font-size: 17px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 #clock.low { color: var(--hot); }
@@ -115,6 +115,8 @@ legend { font-weight: 700; padding: 0 0 3px; }
 #note:empty { display: none; }
 .acts { display: flex; gap: 10px; margin-top: 16px; }
 .acts button { flex: 1; }
+#code-dlg .acts { flex-wrap: wrap; }
+#code-dlg .acts button { flex: 1 1 auto; }
 
 @media (min-width: 680px) {
   body { font-size: 18px; }

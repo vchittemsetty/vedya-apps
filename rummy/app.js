@@ -85,8 +85,12 @@
   // As big as the room allows. Within a deal the cards only get smaller, so they don't jump about.
   function fit() {
     const h = $('hand'), now = h.clientWidth + 'x' + h.clientHeight; if (!h.clientHeight) return; if (shape !== now) { shape = now; cw = 0; }
-    const roomy = innerWidth >= 680 && innerHeight > 500; if (!cw) cw = roomy ? 112 : 72;
-    for (;; cw -= 2) { h.style.setProperty('--cw', cw + 'px'); if (cw <= 34 || (h.scrollHeight <= h.clientHeight && h.scrollWidth <= h.clientWidth)) break; }
+    const roomy = innerWidth >= 680 && innerHeight > 500, most = roomy ? 112 : 72; if (!cw) { cw = most; h.classList.remove('tight'); }
+    for (;; cw -= 2) {
+      h.style.setProperty('--cw', cw + 'px'); if (h.scrollHeight <= h.clientHeight && h.scrollWidth <= h.clientWidth) break;
+      // Long group names can keep two groups from sharing a row. Before the cards get tiny, make the names smaller and try again.
+      if (cw <= 46 && !h.classList.contains('tight')) { h.classList.add('tight'); cw = most + 2; } else if (cw <= 34) break;
+    }
   }
   addEventListener('resize', () => { if (V) fit(); });
 
@@ -141,7 +145,7 @@
     const r = $('room'); let kind = '';
     if (rated) kind = rated.done ? 'find' : link && !ended ? 'give' : ''; else if (V && (V.over || (!online() && V.out[V.me])) && (!online() || (link && !ended))) kind = 'again'; else if (online() && !ended && !begun) kind = 'code'; else if (online() && !ended && link && V && canSkip && !here[V.turn]) kind = 'skip';
     r.hidden = !kind; r.dataset.k = kind; r.textContent = { again: w.playAgain, code: w.showCode, skip: w.skip, find: w.find, give: giving ? w.resignSure : w.resign }[kind] || '';
-    $('joined').textContent = fill(w.joined, { n: here.length }); $('begin').hidden = !net || net.seat !== 0 || begun; $('begin').disabled = here.length < 2 || !link; $('wait-begin').hidden = !net || net.seat === 0; $('code-ok').hidden = !$('begin').hidden;
+    $('joined').textContent = fill(w.joined, { n: here.length }); $('begin').hidden = !net || net.seat !== 0 || begun; $('begin').disabled = here.length < 2 || !link; $('wait-begin').hidden = !net || net.seat === 0; $('code-ok').textContent = $('begin').hidden ? w.ok : w.fullClose;
     if (V) fit();
     if ($('deal-dlg').open) drawDeal();
   }
@@ -263,7 +267,11 @@
         });
         if (fresh) { $('dlg').close(); scrollTo(0, 0); }
         if (begun) $('code-dlg').close(); else if (!$('code-dlg').open) showCode();
-      } else if (d.t === 'here') { here = d.here; if (!begun) cfg = cleanCfg({ ...cfg, players: Math.max(2, here.length) }); draw(); }
+      } else if (d.t === 'here') {
+        // Whoever began the room may have closed the code box: show it again when somebody joins.
+        const joined = d.here.length > here.length; here = d.here;
+        if (!begun && joined && net.seat === 0 && !document.querySelector('dialog[open]')) showCode();
+        if (!begun) cfg = cleanCfg({ ...cfg, players: Math.max(2, here.length) }); draw(); }
       else if (d.t === 'move' && net && d.round === net.round) { turn(() => { giving = 0; if (rated) due = Date.now() + d.left; V = d.view; sync(); }); }
       save(); watchAway(); showDeal();
     },

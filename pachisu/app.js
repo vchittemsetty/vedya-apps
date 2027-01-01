@@ -178,7 +178,7 @@
     const r = $('room'); let kind = '';
     if (rated) kind = rated.done ? (busy ? '' : 'find') : link && !ended ? 'give' : ''; else if (S.over && !busy && (!online() || (link && !ended))) kind = 'again'; else if (online() && !ended && !begun) kind = 'code'; else if (online() && !ended && link && canSkip && !here[S.turn] && !busy) kind = 'skip';
     r.hidden = !kind; r.dataset.k = kind; r.textContent = { again: w.playAgain, code: w.showCode, skip: w.skip, find: w.find, give: giving ? w.resignSure : w.resign }[kind] || '';
-    $('joined').textContent = fill(w.joined, { n: here.length }); $('begin').hidden = !net || net.seat !== 0 || begun; $('begin').disabled = here.length < 2 || !link; $('wait-begin').hidden = !net || net.seat === 0; $('code-ok').hidden = !$('begin').hidden;
+    $('joined').textContent = fill(w.joined, { n: here.length }); $('begin').hidden = !net || net.seat !== 0 || begun; $('begin').disabled = here.length < 2 || !link; $('wait-begin').hidden = !net || net.seat === 0; $('code-ok').textContent = $('begin').hidden ? w.ok : w.fullClose;
   }
   // The way round, drawn once for the How to play part. It needs no words.
   function drawWay() {
@@ -260,7 +260,11 @@
         throws = d.moves; if (!same) { catchUp(); drawPieces(pieces); }
         if (fresh) { $('dlg').close(); scrollTo(0, 0); }
         if (begun) $('code-dlg').close(); else if (!$('code-dlg').open) showCode();
-      } else if (d.t === 'here') { here = d.here; if (!begun) { cfg = cleanCfg({ ...cfg, players: Math.max(2, here.length) }); catchUp(); } } else if (d.t === 'move' && d.round === net.round && d.n === throws.length) { throws.push(d.m); sent = false; giving = 0; if (rated) due = Date.now() + d.left; }
+      } else if (d.t === 'here') {
+        // Whoever began the room may have closed the code box: show it again when somebody joins.
+        const joined = d.here.length > here.length; here = d.here;
+        if (!begun && joined && net.seat === 0 && !document.querySelector('dialog[open]')) showCode();
+        if (!begun) { cfg = cleanCfg({ ...cfg, players: Math.max(2, here.length) }); catchUp(); } } else if (d.t === 'move' && d.round === net.round && d.n === throws.length) { throws.push(d.m); sent = false; giving = 0; if (rated) due = Date.now() + d.left; }
       save(); draw(); tokens(); watchAway(); pump();
     },
     lost() { link = false; sent = false; draw(); tokens(); },
